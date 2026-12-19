@@ -1,103 +1,1179 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEON DECK — India Party Playlist</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NEON DECK — The aux, handled</title>
+<meta name="description" content="Tell NEON DECK the room and it plays the set: Indian party songs across five languages that drop straight into the hook.">
 <style>
-:root{--bg:#070510;--panel:#140f2b;--line:#2b2154;--txt:#f5f2ff;--mut:#aaa1d6;--pink:#ff2e88;--cyan:#22d3ee;--vio:#8b5cf6}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 480px at 12% -10%,#4c1d95 0,transparent 60%),radial-gradient(800px 420px at 95% 0,#164e63 0,transparent 55%),var(--bg);min-height:100vh}
-header{display:flex;justify-content:space-between;padding:20px 26px;align-items:center}.logo{font-weight:950;letter-spacing:.16em;font-size:22px}.logo span{color:var(--pink)}.tag{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.wrap{max-width:1150px;margin:auto;padding:0 18px 44px}.hero{text-align:center;padding:14px 0}
-h1{font-size:clamp(36px,7vw,72px);line-height:.98;margin:8px 0;font-weight:950}h1 .g{background:linear-gradient(90deg,#ff9933,#fff,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mut);line-height:1.6;max-width:680px;margin:auto}
-.deck{background:linear-gradient(180deg,#1b1440,#100b26);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:22px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.player{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
-.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.now{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.now h2{margin:0;font-size:26px}.now p{margin:4px 0;color:var(--mut)}
-.badge{display:inline-block;border:1px solid var(--line);color:var(--cyan);border-radius:999px;padding:4px 10px;font-size:12px;margin-right:6px}
-.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-button{cursor:pointer;border:1px solid var(--line);background:#1d1740;color:var(--txt);border-radius:999px;padding:11px 18px;font-weight:750}
-button:hover,button.on{border-color:var(--pink);background:#2a1450}
-.play{background:linear-gradient(90deg,var(--pink),var(--vio));border:none;padding:13px 30px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
-.card{background:#130e2c;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s}
-.card:hover{transform:translateY(-3px);border-color:var(--pink)}.card.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
-.card div{padding:13px}.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:13px}
-footer{text-align:center;color:var(--mut);font-size:13px;padding:24px;line-height:1.6}
-@media(max-width:560px){header{padding:16px}.tag{display:none}.now h2{font-size:21px}}
-</style></head><body>
-<header><div class="logo">NEON<span>DECK</span></div><div class="tag">Hindi · Bengali · Punjabi · Tamil · Telugu</div></header>
-<div class="wrap">
-<section class="hero"><div class="tag">India's biggest party tracks</div>
-<h1>One deck.<br><span class="g">Five languages. Full party.</span></h1>
-<p class="sub">Real songs by India's top artists — Arijit Singh, Diljit Dosanjh, AP Dhillon, Anirudh, Badshah, Shreya Ghoshal and more — streamed through official YouTube videos. Tap a track and dance.</p></section>
+:root{
+  --bg:#050505; --panel:#0d0d0d; --panel2:#141414; --line:#2a2a2a;
+  --txt:#f4f4f0; --mut:#9a9a92; --acc:#c6ff00; --acc2:#ff2e88; --onacc:#0a0f00;
+  --radius:14px;
+}
+body[data-theme="christmas"]{--acc:#37e05a;--acc2:#ff3b30;--bg:#04120a;--panel:#081c10;--panel2:#0c2616;--line:#1d4630;--onacc:#02140a}
+body[data-theme="shaadi"]{--acc:#ff4fa3;--acc2:#ffb300;--bg:#160510;--panel:#20081a;--panel2:#2b0c22;--line:#4d1c3d;--onacc:#1c0212}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Archivo","Helvetica Neue",system-ui,-apple-system,sans-serif;min-height:100vh;transition:background .4s}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--acc)}
+::selection{background:var(--acc);color:var(--onacc)}
 
-<section class="deck">
-<div class="player"><div id="player"></div></div>
-<div class="now"><div><span class="badge" id="lang">Hindi</span><span class="badge" id="artist">Badshah · Neha Kakkar</span>
-<h2 id="title">Kala Chashma</h2><p id="desc">The Bollywood party anthem that never leaves the dance floor.</p></div></div>
-<div class="controls">
-<button id="prev">⏮ Prev</button><button class="play" id="playBtn">▶ Play</button><button id="next">Next ⏭</button>
-<button id="shuffle">🔀 Shuffle</button><button id="autoplay" class="on">Autoplay next: On</button>
-</div></section>
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px clamp(16px,4vw,40px);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--line)}
+.logo{font-weight:900;letter-spacing:.14em;font-size:20px;cursor:pointer;white-space:nowrap}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button{background:none;border:2px solid transparent;color:var(--mut);font-weight:800;letter-spacing:.08em;font-size:12px;padding:8px 12px;border-radius:999px;text-transform:uppercase}
+nav button:hover{color:var(--txt)}
+nav button.on{color:var(--onacc);background:var(--acc);border-color:var(--acc)}
+@media(max-width:640px){nav button{padding:7px 8px;font-size:11px}.logo{font-size:17px}}
 
-<div class="tabs" id="tabs"></div>
-<div class="grid" id="grid"></div>
+main{max-width:1060px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 70px}
+.view{display:none;animation:fade .35s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--acc);font-weight:900;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+h1{font-size:clamp(44px,9vw,96px);line-height:.95;margin:14px 0;font-weight:900;letter-spacing:-.02em;text-transform:uppercase}
+h1 .rot{color:var(--acc);display:inline-block;min-width:5ch}
+h2{font-size:clamp(28px,5vw,44px);margin:10px 0 8px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02}
+.sub{color:var(--mut);font-size:17px;line-height:1.55;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--onacc);border:2px solid var(--acc);
+  font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:15px;padding:16px 30px;border-radius:999px;transition:.15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 35%,transparent)}
+.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--acc);color:var(--acc);box-shadow:none}
+.btn.small{padding:10px 18px;font-size:13px}
+.btn.danger{background:transparent;border-color:var(--acc2);color:var(--acc2)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px}
+.mut{color:var(--mut)} .small{font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(36px,7vw,80px) 0 30px;position:relative}
+.marquee{overflow:hidden;border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:10px 0;margin:34px 0 8px;white-space:nowrap}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-weight:900;letter-spacing:.18em;font-size:13px;color:var(--mut);text-transform:uppercase}
+.marquee b{color:var(--acc)}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
+.preset{border:2px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;background:var(--panel);transition:.15s;text-align:left;color:var(--txt);width:100%}
+.preset:hover{transform:translateY(-3px)}
+.preset h3{margin:6px 0 6px;font-size:26px;font-weight:900;text-transform:uppercase}
+.preset p{margin:0;color:var(--mut);line-height:1.5;font-size:14px}
+.preset.xmas:hover{border-color:#37e05a}.preset.xmas .kicker{color:#37e05a}
+.preset.shaadi:hover{border-color:#ff4fa3}.preset.shaadi .kicker{color:#ff4fa3}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
+.stats div b{font-size:30px;font-weight:900;display:block;color:var(--acc)}
+.stats div span{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.note{margin-top:26px;border:2px dashed var(--line);border-radius:var(--radius);padding:16px 20px;color:var(--mut);font-size:14px;line-height:1.6}
+.note b{color:var(--txt)}
+
+/* snow */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5;display:none;overflow:hidden}
+body[data-theme="christmas"] #snow{display:block}
+.flake{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
+
+/* ---------- wizard ---------- */
+.progress{display:flex;gap:6px;margin:26px 0 6px}
+.progress i{height:6px;flex:1;background:var(--line);border-radius:99px}
+.progress i.done{background:var(--acc)}
+.step{display:none}.step.on{display:block;animation:fade .3s ease}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:22px 0}
+.opt{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:20px;text-align:left;color:var(--txt);transition:.13s;width:100%}
+.opt:hover{border-color:var(--mut)}
+.opt.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--panel))}
+.opt.sel .tick{opacity:1}
+.opt h3{margin:0 0 4px;font-size:21px;font-weight:900;text-transform:uppercase}
+.opt p{margin:0;color:var(--mut);font-size:13px;line-height:1.45}
+.opt .tick{float:right;color:var(--acc);font-weight:900;opacity:0;font-size:18px}
+.opt.soon{opacity:.45;cursor:not-allowed}
+.soon-tag{display:inline-block;background:var(--acc2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.12em;padding:3px 8px;border-radius:99px;text-transform:uppercase;margin-top:8px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.chip{background:var(--panel);border:2px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;transition:.13s}
+.chip:hover{border-color:var(--mut)}
+.chip.sel{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.langhead{font-weight:900;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:var(--acc);margin-top:20px}
+input[type=text],input[type=search]{background:var(--panel);border:2px solid var(--line);color:var(--txt);border-radius:999px;
+  padding:13px 20px;font-size:15px;font-family:inherit;outline:none;width:100%;max-width:420px}
+input[type=text]:focus,input[type=search]:focus{border-color:var(--acc)}
+.wiznav{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap;align-items:center}
+
+/* ---------- set list ---------- */
+.setrow{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);
+  padding:12px 16px;margin-bottom:10px;transition:.13s}
+.setrow.dragging{opacity:.4;border-color:var(--acc)}
+.setrow.dragover{border-color:var(--acc)}
+.setrow img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000;flex:none}
+.setrow .grip{cursor:grab;color:var(--mut);font-size:20px;flex:none;user-select:none}
+.setrow .meta{flex:1;min-width:0}
+.setrow h3{margin:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.setrow p{margin:2px 0 0;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-block;border:1.5px solid var(--line);color:var(--acc);border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.hook{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px;white-space:nowrap}
+.hook b{color:var(--txt)}
+.energy{display:flex;gap:3px;align-items:flex-end;height:18px;flex:none}
+.energy i{width:5px;background:var(--line);border-radius:2px}
+.energy i.on{background:var(--acc)}
+.iconbtn{background:none;border:2px solid var(--line);color:var(--mut);width:38px;height:38px;border-radius:50%;font-size:16px;flex:none}
+.iconbtn:hover{border-color:var(--acc2);color:var(--acc2)}
+@media(max-width:600px){.setrow img{width:60px}.hook{display:none}}
+
+/* ---------- player ---------- */
+#view-player{position:fixed;inset:0;z-index:80;background:#000;display:none;flex-direction:column}
+#view-player.on{display:flex}
+.stage{position:relative;flex:1;min-height:0;background:#000}
+.deck{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .9s ease}
+.deck.live{opacity:1;pointer-events:auto}
+.deck iframe{width:100%;height:100%;border:0;display:block}
+.decktag{position:absolute;top:14px;left:14px;z-index:3;background:rgba(0,0,0,.65);border:2px solid var(--acc);color:var(--acc);
+  font-weight:900;letter-spacing:.16em;font-size:11px;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+#pauseOverlay{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:rgba(0,0,0,.72);cursor:pointer;text-align:center;padding:20px}
+#pauseOverlay.on{display:flex}
+#pauseOverlay .big{font-size:clamp(38px,8vw,72px);font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+#pauseOverlay .big span{color:var(--acc)}
+.pbar{background:var(--panel);border-top:2px solid var(--line);padding:16px clamp(16px,4vw,40px) calc(16px + env(safe-area-inset-bottom))}
+.nowline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nowline h3{margin:0;font-size:clamp(20px,4vw,30px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.nowline p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.upnext{color:var(--mut);font-size:13px}.upnext b{color:var(--acc)}
+#wave{position:relative;height:56px;margin:14px 0 6px;cursor:pointer;border-radius:8px;background:var(--panel2);overflow:hidden}
+#waveBars{position:absolute;inset:0;display:flex;align-items:center;gap:2px;padding:0 4px}
+#waveBars i{flex:1;background:#3d3d38;border-radius:2px;min-height:4px}
+#waveBars i.played{background:var(--txt)}
+#hookSeg{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 22%,transparent);border-left:2px solid var(--acc);border-right:2px solid var(--acc);pointer-events:none}
+#hookSeg span{position:absolute;top:3px;left:6px;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;white-space:nowrap}
+#playhead{position:absolute;top:0;bottom:0;width:3px;background:var(--acc2);pointer-events:none}
+.timelabels{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.pcontrols{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pcontrols .btn{padding:13px 22px}
+
+/* ---------- modal / toast ---------- */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:28px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:120;background:var(--acc);color:var(--onacc);
+  font-weight:900;padding:14px 24px;border-radius:999px;transition:.3s;max-width:92vw;text-align:center;font-size:14px}
+#toast.on{transform:translate(-50%,0)}
+
+/* ---------- lists / sets / tune ---------- */
+.langsec{margin-top:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.tcard{background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.tcard div{padding:14px}.tcard h3{margin:0 0 3px;font-size:16px}.tcard p{margin:0;color:var(--mut);font-size:13px}
+.savedrow{display:flex;gap:14px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px;flex-wrap:wrap}
+.savedrow h3{margin:0;font-size:19px}
+.empty{border:2px dashed var(--line);border-radius:var(--radius);padding:36px;text-align:center;color:var(--mut)}
+#tunePlayerWrap{position:relative;padding-top:56.25%;background:#000;border-radius:var(--radius);overflow:hidden;border:2px solid var(--line)}
+#tunePlayerWrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tuneTrack{position:relative;height:64px;background:var(--panel2);border:2px solid var(--line);border-radius:10px;margin:18px 0 6px}
+#tuneHook{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--acc) 25%,transparent);border-left:3px solid var(--acc);border-right:3px solid var(--acc);cursor:grab}
+#tuneHook:active{cursor:grabbing}
+#tuneHook span{position:absolute;top:4px;left:6px;font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--acc);text-transform:uppercase;white-space:nowrap}
+.countdown{font-size:44px;font-weight:900;color:var(--acc);font-variant-numeric:tabular-nums}
+footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:var(--mut);font-size:13px;line-height:1.7;max-width:1060px;margin:0 auto}
+</style>
+</head>
+<body data-theme="default">
+<div id="snow" aria-hidden="true"></div>
+
+<header>
+  <div class="logo" id="logoBtn">NEON<span>DECK</span></div>
+  <nav id="mainNav">
+    <button data-view="home" class="on">Party</button>
+    <button data-view="lists">Song Lists</button>
+    <button data-view="mysets">My Sets</button>
+    <button data-view="tune">Help Tune</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view on" id="view-home">
+  <div class="hero">
+    <div class="kicker">The aux, handled</div>
+    <h1><span class="rot" id="rotWord">Hindi</span> party<br>songs that drop<br>straight into<br>the hook.</h1>
+    <p class="sub">Tell NEON DECK the room — languages, styles, favourite artists, vibe, crowd size — and it builds the set and DJs it for you, hook to hook, no dead air.</p>
+    <div class="row" style="margin-top:28px">
+      <button class="btn" id="startPartyBtn">Start a party →</button>
+      <button class="btn ghost" id="surpriseBtn">Surprise me</button>
+    </div>
+    <div class="stats">
+      <div><b id="statTracks">15</b><span>Songs</span></div>
+      <div><b>5</b><span>Languages</span></div>
+      <div><b>2</b><span>Decks</span></div>
+      <div><b>0</b><span>Dead air</span></div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div id="marqueeInner"></div></div>
+
+  <h2 style="margin-top:36px">Party presets</h2>
+  <p class="sub">One tap, whole room sorted. Presets re-skin the deck and pre-load the right energy.</p>
+  <div class="presets">
+    <button class="preset xmas" id="presetXmas">
+      <div class="kicker">25 December</div>
+      <h3>🎄 Christmas Party</h3>
+      <p>Green, red and falling snow. High-energy Hindi + Punjabi hooks for the office party / house party dance floor.</p>
+    </button>
+    <button class="preset shaadi" id="presetShaadi">
+      <div class="kicker">Wedding season</div>
+      <h3>💃 Shaadi Mode</h3>
+      <p>Haldi, sangeet, baraat or reception — pick the function and the set matches the moment, pink lights included.</p>
+    </button>
+  </div>
+
+  <div class="note"><b>No sign-in wall.</b> Unlike hosted party apps, NEON DECK keeps everything on this device — your saved sets, song requests and hook tuning live in your browser's local storage, not on a server. Songs stream from official YouTube uploads; all rights belong to their labels and artists.</div>
+</section>
+
+<!-- ================= WIZARD ================= -->
+<section class="view" id="view-wizard">
+  <div class="progress" id="wizProgress"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="kicker" id="wizStepLabel">Step 1 of 5</p>
+
+  <div class="step on" data-step="1">
+    <h2>Which languages?</h2>
+    <p class="sub">Pick as many as the room speaks. Counts are live from the catalog.</p>
+    <div class="opts" id="langOpts"></div>
+    <div class="wiznav"><button class="btn ghost" data-back="home">← Back</button><span class="spacer"></span>
+      <button class="btn" id="toStep2">Next: styles →</button></div>
+  </div>
+
+  <div class="step" data-step="2">
+    <h2>Pick your styles</h2>
+    <p class="sub">Per language. Leave a language untouched and everything in it stays in play.</p>
+    <div id="styleOpts"></div>
+    <div class="wiznav"><button class="btn ghost" data-goto="1">← Back</button><span class="spacer"></span>
+      <button class="btn" id="toStep3">Next: artists →</button></div>
+  </div>
+
+  <div class="step" data-step="3">
+    <h2>Favourite artists?</h2>
+    <p class="sub">We will weight the set towards them. Or skip — the room decides.</p>
+    <div class="row" style="margin-top:18px">
+      <input type="search" id="artistSearch" placeholder="Search artists…" aria-label="Search artists">
+      <button class="btn ghost small" id="artistShowAll">Show all</button>
+    </div>
+    <div class="chips" id="artistChips"></div>
+    <div class="wiznav"><button class="btn ghost" data-goto="2">← Back</button><span class="spacer"></span>
+      <button class="btn ghost" id="artistSkip">Skip</button>
+      <button class="btn" id="toStep4">Next: vibe →</button></div>
+  </div>
+
+  <div class="step" data-step="4">
+    <h2>What's the vibe?</h2>
+    <p class="sub">One tap and we move on.</p>
+    <div class="opts" id="vibeOpts"></div>
+    <div class="wiznav"><button class="btn ghost" data-goto="3">← Back</button></div>
+  </div>
+
+  <div class="step" data-step="5">
+    <h2>How big is the party?</h2>
+    <p class="sub">Bigger room, bigger hooks. One tap builds your set.</p>
+    <div class="opts" id="sizeOpts"></div>
+    <div class="wiznav"><button class="btn ghost" data-goto="4">← Back</button></div>
+  </div>
+</section>
+
+<!-- ================= SET LIST ================= -->
+<section class="view" id="view-setlist">
+  <p class="kicker" id="setKicker">Your set</p>
+  <h2 id="setTitle">Tonight's set list</h2>
+  <p class="sub" id="setSub">Drag to reorder. Every song drops in at its hook and crossfades to the next deck — remove anything the room won't feel.</p>
+  <div class="row" style="margin:22px 0">
+    <button class="btn" id="playSetBtn">▶ Start the party</button>
+    <button class="btn ghost" id="reshuffleBtn">↻ Re-pick songs</button>
+    <button class="btn ghost" id="editPrefsBtn">Change preferences</button>
+  </div>
+  <div id="setRows"></div>
+
+  <div class="card" style="margin-top:28px">
+    <h3 style="margin:0 0 6px;font-size:20px;text-transform:uppercase;font-weight:900">Request a song</h3>
+    <p class="mut small" style="margin:0 0 14px">Guest request? If it's in the catalog it joins the set instantly; otherwise it's saved to your request list on this device.</p>
+    <form id="requestForm" class="row">
+      <input type="text" id="requestInput" placeholder="Song name or artist…" required>
+      <button class="btn small" type="submit">Request</button>
+    </form>
+    <div id="requestList" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- ================= RECAP ================= -->
+<section class="view" id="view-recap">
+  <p class="kicker">Set complete</p>
+  <h2>Party recap</h2>
+  <div class="stats" style="margin:18px 0 26px">
+    <div><b id="recapPlayed">0</b><span>Hooks played</span></div>
+    <div><b id="recapSkipped">0</b><span>Skipped</span></div>
+    <div><b id="recapFull">0</b><span>Played in full</span></div>
+  </div>
+  <div id="recapRows"></div>
+  <div class="card" style="margin-top:28px">
+    <h3 style="margin:0 0 6px;font-size:20px;text-transform:uppercase;font-weight:900">Save this set</h3>
+    <p class="mut small" style="margin:0 0 14px">Saved on this device only — no account needed. Find it later under My Sets.</p>
+    <form id="saveSetForm" class="row">
+      <input type="text" id="saveSetName" placeholder="Name this set… e.g. Diwali house party" required>
+      <button class="btn small" type="submit">Save set</button>
+    </form>
+  </div>
+  <div class="row" style="margin-top:24px">
+    <button class="btn" id="recapAgainBtn">▶ Play it again</button>
+    <button class="btn ghost" id="recapHomeBtn">New party</button>
+    <button class="btn ghost" id="recapMySetsBtn">My Sets</button>
+  </div>
+</section>
+
+<!-- ================= MY SETS ================= -->
+<section class="view" id="view-mysets">
+  <p class="kicker">Saved on this device</p>
+  <h2>My Sets</h2>
+  <p class="sub">Your saved parties live in this browser's local storage — rename them, replay them, or bin them.</p>
+  <div id="savedSets" style="margin-top:24px"></div>
+</section>
+
+<!-- ================= HELP TUNE ================= -->
+<section class="view" id="view-tune">
+  <p class="kicker">Crowdsource the drop</p>
+  <h2>Help tune the hooks</h2>
+  <p class="sub">Every song has a proposed hook — the seconds that make the room move. Listen to the proposal, then vote. Your tuning is saved on this device and used in your sets.</p>
+  <div class="card" style="margin-top:24px">
+    <div class="row"><div>
+      <span class="badge" id="tuneLang">Hindi</span><span class="badge" id="tuneStyle">Party</span>
+      <h3 id="tuneTitle" style="margin:8px 0 2px;font-size:26px;font-weight:900;text-transform:uppercase">—</h3>
+      <p class="mut" id="tuneArtist" style="margin:0">—</p>
+    </div><span class="spacer"></span>
+    <button class="btn ghost small" id="tuneNextBtn">Another song ↻</button></div>
+    <div id="tunePlayerWrap" style="margin-top:18px"><div id="tunePlayer"></div></div>
+    <p class="small mut" style="margin:16px 0 0">Proposed hook: <b id="tuneHookLabel" style="color:var(--txt)">—</b></p>
+    <div id="tuneTrack"><div id="tuneHook"><span>Hook</span></div></div>
+    <div class="timelabels"><span>0:00</span><span id="tuneDur">–:––</span></div>
+    <div class="row" style="margin-top:18px;align-items:center">
+      <button class="btn" id="tuneListenBtn">▶ Listen to the hook</button>
+      <div class="countdown" id="tuneCountdown" style="display:none">10</div>
+      <span class="spacer"></span>
+      <button class="btn" id="tuneYesBtn" disabled>Yes, that's the drop</button>
+      <button class="btn ghost" id="tuneNoBtn" disabled>Not quite</button>
+    </div>
+    <p class="small mut" id="tuneHint">Listen first — the vote unlocks when the countdown ends. Choose “Not quite” and drag the hook window to where the drop really is.</p>
+    <div class="row" id="tuneSaveRow" style="display:none;margin-top:8px">
+      <button class="btn small" id="tuneSaveBtn">Save my hook</button>
+      <button class="btn ghost small" id="tuneResetBtn">Reset to proposed</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SONG LISTS ================= -->
+<section class="view" id="view-lists">
+  <p class="kicker">The catalog</p>
+  <h2>Song lists</h2>
+  <p class="sub">Every track NEON DECK can drop, by language — with its hook and energy. Hit play and that list becomes tonight's set.</p>
+  <div id="langLists"></div>
+</section>
+</main>
+
+<footer>
+  NEON DECK is a personal party-DJ project. Songs stream from official YouTube uploads via the YouTube IFrame API; all rights belong to their respective labels and artists. No account, no tracking — saved sets, requests and hook tuning never leave this device.
+</footer>
+
+<!-- ================= PLAYER ================= -->
+<section id="view-player" aria-label="Party player">
+  <div class="stage">
+    <div class="deck live" id="deckWrapA"><div class="decktag">Deck A</div><div id="deckA"></div></div>
+    <div class="deck" id="deckWrapB"><div class="decktag">Deck B</div><div id="deckB"></div></div>
+    <div id="pauseOverlay">
+      <div class="big">Paused<span>.</span></div>
+      <p class="mut" style="margin:0">Tap anywhere or press space to drop back in.</p>
+      <button class="btn">▶ Resume</button>
+    </div>
+  </div>
+  <div class="pbar">
+    <div class="nowline">
+      <div style="min-width:0">
+        <span class="badge" id="pLang">Hindi</span><span class="badge" id="pStyle">Party</span><span class="badge" id="pPos">1 / 10</span>
+        <h3 id="pTitle">—</h3><p id="pArtist">—</p>
+      </div>
+      <span class="spacer"></span>
+      <div class="upnext" id="pNext">Up next: <b>—</b></div>
+    </div>
+    <div id="wave" title="Click to scrub">
+      <div id="waveBars"></div>
+      <div id="hookSeg"><span>Hook</span></div>
+      <div id="playhead"></div>
+    </div>
+    <div class="timelabels"><span id="tCur">0:00</span><span id="tHook">Hook 0:00–0:00</span><span id="tDur">–:––</span></div>
+    <div class="pcontrols">
+      <button class="btn" id="pauseBtn">⏸ Pause</button>
+      <button class="btn ghost" id="skipBtn">Skip ⏭</button>
+      <button class="btn ghost" id="fullBtn">Play full song</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" id="changeBtn">Change</button>
+      <button class="btn danger" id="endBtn">End party</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHANGE MODAL ================= -->
+<div class="modal" id="changeModal" role="dialog" aria-modal="true" aria-label="Change preferences">
+  <div class="box">
+    <p class="kicker">Mid-party pivot</p>
+    <h2 style="font-size:30px">Change the room</h2>
+    <p class="sub small">The current song keeps playing and carries over — everything after it gets re-picked with your new preferences.</p>
+    <p class="langhead">Languages</p>
+    <div class="chips" id="changeLangs"></div>
+    <p class="langhead">Vibe</p>
+    <div class="chips" id="changeVibes"></div>
+    <div class="row" style="margin-top:22px">
+      <button class="btn" id="changeApply">Re-pick the rest →</button>
+      <button class="btn ghost" id="changeCancel">Keep it as is</button>
+    </div>
+  </div>
 </div>
-<footer>Songs stream from official YouTube uploads; all rights belong to their respective labels and artists.<br>NEON DECK is a personal party playlist project. 🎧</footer>
+
+<!-- ================= SHAADI MODAL ================= -->
+<div class="modal" id="shaadiModal" role="dialog" aria-modal="true" aria-label="Pick the wedding function">
+  <div class="box">
+    <p class="kicker" style="color:#ff4fa3">Shaadi mode</p>
+    <h2 style="font-size:30px">Which function?</h2>
+    <div class="opts" id="shaadiOpts" style="grid-template-columns:1fr 1fr"></div>
+    <button class="btn ghost" id="shaadiCancel">← Back</button>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
-const TRACKS=[
- {lang:"Hindi",title:"Kala Chashma",artist:"Badshah · Neha Kakkar · Amar Arshi",id:"k4yXQkG2s1E",desc:"The Bollywood party anthem that never leaves the dance floor."},
- {lang:"Hindi",title:"Kesariya",artist:"Arijit Singh · Pritam",id:"BddP6PYo2gs",desc:"Arijit's love anthem from Brahmastra."},
- {lang:"Hindi",title:"Tum Hi Ho",artist:"Arijit Singh · Mithoon",id:"IJq0yyWug1k",desc:"The Aashiqui 2 classic that made Arijit a household name."},
- {lang:"Bengali",title:"Tumpa",artist:"Roddur Roy",id:"oh-btKnbTpY",desc:"Kolkata's viral dance-floor obsession."},
- {lang:"Bengali",title:"Dhak Baja Kashor Baja",artist:"Shreya Ghoshal",id:"id5_3dKvEBg",desc:"Durga Puja energy — dhak, kashor and pure celebration."},
- {lang:"Bengali",title:"Bojhena Shey Bojhena",artist:"Arijit Singh",id:"8KSiDa-ZkuA",desc:"The Bengali romantic classic from SVF Music."},
- {lang:"Punjabi",title:"Born To Shine",artist:"Diljit Dosanjh",id:"dCmp56tSSmA",desc:"Diljit's most-viewed song — G.O.A.T. era swagger."},
- {lang:"Punjabi",title:"Brown Munde",artist:"AP Dhillon · Gurinder Gill · Shinda Kahlon",id:"VNs_cCtdbPc",desc:"The global Punjabi anthem."},
- {lang:"Punjabi",title:"G.O.A.T.",artist:"Diljit Dosanjh",id:"cl0a3i2wFcc",desc:"Diljit's title-track victory lap."},
- {lang:"Tamil",title:"Vaathi Coming",artist:"Anirudh Ravichander · Vijay",id:"fRD_3vJagxk",desc:"Thalapathy's kuthu party anthem from Master."},
- {lang:"Tamil",title:"Rowdy Baby",artist:"Dhanush · Dhee · Yuvan Shankar Raja",id:"x6Q7c9RyMzk",desc:"The first South Indian song to cross a billion views."},
- {lang:"Tamil",title:"Aaluma Doluma",artist:"Anirudh Ravichander · Badshah",id:"2ogKpj5QuSY",desc:"Ajith's folk-EDM festival banger from Vedalam."},
- {lang:"Telugu",title:"Naatu Naatu",artist:"Rahul Sipligunj · Kaala Bhairava · MM Keeravaani",id:"OsU0CGZoV8E",desc:"The Oscar-winning RRR dance phenomenon."},
- {lang:"Telugu",title:"Butta Bomma",artist:"Armaan Malik · Thaman S · Allu Arjun",id:"2mDCVzruYzQ",desc:"Allu Arjun's viral chartbuster."},
- {lang:"Telugu",title:"Srivalli",artist:"Sid Sriram · Devi Sri Prasad",id:"5IEbR79kBPY",desc:"Pushpa's pan-India romantic phenomenon."},
+"use strict";
+/* ================= CATALOG =================
+   15 tracks. hook = [startSec, endSec] of the drop the deck plays.
+   Streams via official YouTube embeds — no audio files are bundled. */
+const CATALOG = [
+ {id:"k4yXQkG2s1E",title:"Kala Chashma",artist:"Badshah · Neha Kakkar · Amar Arshi",lang:"Hindi",style:"Bollywood Party",energy:5,year:2016,hook:[45,75]},
+ {id:"BddP6PYo2gs",title:"Kesariya",artist:"Arijit Singh · Pritam",lang:"Hindi",style:"Romantic",energy:2,year:2022,hook:[52,82]},
+ {id:"IJq0yyWug1k",title:"Tum Hi Ho",artist:"Arijit Singh · Mithoon",lang:"Hindi",style:"Romantic",energy:1,year:2013,hook:[38,68]},
+ {id:"oh-btKnbTpY",title:"Tumpa",artist:"Roddur Roy",lang:"Bengali",style:"Dance",energy:4,year:2020,hook:[30,60]},
+ {id:"id5_3dKvEBg",title:"Dhak Baja Kashor Baja",artist:"Shreya Ghoshal",lang:"Bengali",style:"Festive Folk",energy:4,year:2019,hook:[40,70]},
+ {id:"8KSiDa-ZkuA",title:"Bojhena Shey Bojhena",artist:"Arijit Singh",lang:"Bengali",style:"Romantic",energy:2,year:2012,hook:[45,75]},
+ {id:"dCmp56tSSmA",title:"Born To Shine",artist:"Diljit Dosanjh",lang:"Punjabi",style:"Punjabi Pop",energy:5,year:2020,hook:[35,65]},
+ {id:"VNs_cCtdbPc",title:"Brown Munde",artist:"AP Dhillon · Gurinder Gill · Shinda Kahlon",lang:"Punjabi",style:"Hip-Hop",energy:4,year:2020,hook:[42,72]},
+ {id:"cl0a3i2wFcc",title:"G.O.A.T.",artist:"Diljit Dosanjh",lang:"Punjabi",style:"Punjabi Pop",energy:4,year:2020,hook:[50,80]},
+ {id:"fRD_3vJagxk",title:"Vaathi Coming",artist:"Anirudh Ravichander · Vijay",lang:"Tamil",style:"Kuthu",energy:5,year:2021,hook:[48,78]},
+ {id:"x6Q7c9RyMzk",title:"Rowdy Baby",artist:"Dhanush · Dhee · Yuvan Shankar Raja",lang:"Tamil",style:"Dance",energy:5,year:2018,hook:[55,85]},
+ {id:"2ogKpj5QuSY",title:"Aaluma Doluma",artist:"Anirudh Ravichander · Badshah",lang:"Tamil",style:"Folk EDM",energy:5,year:2015,hook:[40,70]},
+ {id:"OsU0CGZoV8E",title:"Naatu Naatu",artist:"Rahul Sipligunj · Kaala Bhairava · MM Keeravaani",lang:"Telugu",style:"Dance",energy:5,year:2022,hook:[60,90]},
+ {id:"2mDCVzruYzQ",title:"Butta Bomma",artist:"Armaan Malik · Thaman S · Allu Arjun",lang:"Telugu",style:"Pop",energy:3,year:2020,hook:[45,75]},
+ {id:"5IEbR79kBPY",title:"Srivalli",artist:"Sid Sriram · Devi Sri Prasad",lang:"Telugu",style:"Romantic",energy:2,year:2021,hook:[50,80]},
 ];
-let player,current=0,filter="All",autoNext=true,ready=false;
-const $=id=>document.getElementById(id);
-const langs=["All","Hindi","Bengali","Punjabi","Tamil","Telugu"];
-langs.forEach(l=>{const b=document.createElement('button');b.textContent=l;if(l==="All")b.className="on";
- b.onclick=()=>{filter=l;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render();};
- $('tabs').appendChild(b);});
-function render(){
- const g=$('grid');g.innerHTML="";
- TRACKS.forEach((t,i)=>{
-  if(filter!=="All"&&t.lang!==filter)return;
-  const c=document.createElement('div');c.className="card"+(i===current?" active":"");
-  c.innerHTML=`<img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt=""><div><span class="badge">${t.lang}</span><h3>${t.title}</h3><p>${t.artist}</p></div>`;
-  c.onclick=()=>playTrack(i);g.appendChild(c);
- });
+const LANGS = ["Hindi","Bengali","Punjabi","Tamil","Telugu"];
+const SOON_LANGS = ["Kannada","Malayalam"];
+const VIBES = [
+ {key:"full-party",label:"Full Party",desc:"Peak-hour hooks only. Energy 4–5, no mercy.",target:5},
+ {key:"house",label:"House Party",desc:"Danceable but breathable. Energy 3–5.",target:4},
+ {key:"chill",label:"Chill / Sundowner",desc:"Sing-alongs and slow burns. Energy 1–3.",target:2},
+ {key:"romantic",label:"Romantic",desc:"Couples on the floor. Love songs first.",target:2},
+ {key:"wedding",label:"Wedding Floor",desc:"All-ages anthems everybody knows.",target:4},
+];
+const SIZES = [
+ {key:"intimate",label:"Intimate",desc:"Under 10 people — a tight 6-song set.",count:6},
+ {key:"house",label:"House Party",desc:"10–30 people — 10 songs, room to breathe.",count:10},
+ {key:"big",label:"Big Night",desc:"30+ people — the full 15-track arsenal.",count:15},
+];
+const SHAADI_FNS = [
+ {key:"haldi",label:"Haldi",desc:"Sunny, playful, folk energy.",vibe:"house"},
+ {key:"sangeet",label:"Sangeet",desc:"Family performances, maximum drama.",vibe:"full-party"},
+ {key:"baraat",label:"Baraat",desc:"Street-party dhol energy, non-stop.",vibe:"full-party"},
+ {key:"reception",label:"Reception",desc:"Elegant first, party later.",vibe:"wedding"},
+];
+
+/* ================= STATE ================= */
+const $ = id => document.getElementById(id);
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem("neondeck."+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("neondeck."+k, JSON.stringify(v)); }catch(e){} }
+};
+/* user-tuned hooks override the catalog proposals */
+const DEFAULT_HOOKS = {}; CATALOG.forEach(t=>DEFAULT_HOOKS[t.id]=[...t.hook]);
+const tunedHooks = store.get("hooks",{});
+CATALOG.forEach(t=>{ if(tunedHooks[t.id]) t.hook = tunedHooks[t.id]; });
+const byId = id => CATALOG.find(t=>t.id===id);
+
+let prefs = { langs:new Set(["Hindi","Punjabi"]), styles:{}, artists:new Set(), vibe:"full-party", size:"house", preset:null };
+let setList = [];          // array of track ids, in play order
+let stats = {};            // id -> "played" | "skipped" | "full"
+let toastTimer = null;
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("on");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("on"),3400); }
+const fmt = s => { s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ================= NAV / VIEWS ================= */
+function showView(name){
+  document.querySelectorAll("main .view").forEach(v=>v.classList.toggle("on", v.id==="view-"+name));
+  document.querySelectorAll("#mainNav button").forEach(b=>b.classList.toggle("on", b.dataset.view===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(name==="mysets") renderMySets();
+  if(name==="lists") renderLists();
+  if(name==="tune") initTune();
 }
-function show(i){const t=TRACKS[i];$('lang').textContent=t.lang;$('artist').textContent=t.artist;$('title').textContent=t.title;$('desc').textContent=t.desc;render();}
-function playTrack(i){current=(i+TRACKS.length)%TRACKS.length;show(current);
- if(ready&&player&&player.loadVideoById)player.loadVideoById(TRACKS[current].id);
- window.scrollTo({top:0,behavior:"smooth"});}
-function onYouTubeIframeAPIReady(){
- player=new YT.Player('player',{videoId:TRACKS[0].id,playerVars:{playsinline:1,rel:0},
-  events:{onReady:()=>{ready=true;},
-   onStateChange:e=>{
-     $('playBtn').textContent=e.data===YT.PlayerState.PLAYING?"⏸ Pause":"▶ Play";
-     if(e.data===YT.PlayerState.ENDED&&autoNext)playTrack(current+1);
-   }}});
+document.querySelectorAll("#mainNav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+$("logoBtn").onclick=()=>showView("home");
+
+/* rotating hero word */
+(function(){
+  const words=[...LANGS,"Shaadi","Christmas"]; let i=0;
+  setInterval(()=>{ i=(i+1)%words.length; $("rotWord").textContent=words[i]; },1800);
+  $("statTracks").textContent = CATALOG.length;
+  const items = CATALOG.map(t=>`<b>${esc(t.title)}</b> · ${esc(t.lang)}`).join(" &nbsp;✦&nbsp; ");
+  $("marqueeInner").innerHTML = items+" &nbsp;✦&nbsp; "+items+" &nbsp;✦&nbsp; ";
+  /* snowflakes for the Christmas skin */
+  const snow=$("snow");
+  for(let i=0;i<70;i++){ const f=document.createElement("span"); f.className="flake"; f.textContent="❄";
+    f.style.left=Math.random()*100+"vw"; f.style.fontSize=(8+Math.random()*14)+"px";
+    f.style.animationDuration=(6+Math.random()*8)+"s"; f.style.animationDelay=(-Math.random()*10)+"s";
+    snow.appendChild(f); }
+})();
+
+/* ================= WIZARD ================= */
+let wizStep = 1;
+function gotoStep(n){
+  wizStep=n;
+  document.querySelectorAll(".step").forEach(s=>s.classList.toggle("on", +s.dataset.step===n));
+  document.querySelectorAll("#wizProgress i").forEach((el,i)=>el.classList.toggle("done", i<n));
+  $("wizStepLabel").textContent = "Step "+n+" of 5";
+  if(n===2) renderStyles();
+  if(n===3) renderArtists();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-$('playBtn').onclick=()=>{if(!ready)return;
- const s=player.getPlayerState();
- if(s===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo();};
-$('next').onclick=()=>playTrack(current+1);
-$('prev').onclick=()=>playTrack(current-1);
-$('shuffle').onclick=()=>playTrack(Math.floor(Math.random()*TRACKS.length));
-$('autoplay').onclick=e=>{autoNext=!autoNext;e.target.textContent="Autoplay next: "+(autoNext?"On":"Off");e.target.classList.toggle('on',autoNext);};
-show(0);
-</script></body></html>
+document.querySelectorAll("[data-goto]").forEach(b=>b.onclick=()=>gotoStep(+b.dataset.goto));
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>showView(b.dataset.back));
+
+function renderLangs(){
+  const wrap=$("langOpts"); wrap.innerHTML="";
+  LANGS.forEach(lang=>{
+    const n=CATALOG.filter(t=>t.lang===lang).length;
+    const b=document.createElement("button"); b.className="opt"+(prefs.langs.has(lang)?" sel":"");
+    b.innerHTML=`<span class="tick">✓</span><h3>${lang}</h3><p>${n} song${n===1?"":"s"} in the catalog</p>`;
+    b.onclick=()=>{ prefs.langs.has(lang)?prefs.langs.delete(lang):prefs.langs.add(lang); renderLangs(); };
+    wrap.appendChild(b);
+  });
+  SOON_LANGS.forEach(lang=>{
+    const b=document.createElement("button"); b.className="opt soon"; b.disabled=true;
+    b.innerHTML=`<h3>${lang}</h3><p>Hooks being tuned by the community.</p><span class="soon-tag">Coming soon</span>`;
+    wrap.appendChild(b);
+  });
+}
+$("toStep2").onclick=()=>{
+  if(!prefs.langs.size){ toast("Pick at least one language for the room."); return; }
+  gotoStep(2);
+};
+
+function renderStyles(){
+  const wrap=$("styleOpts"); wrap.innerHTML="";
+  [...prefs.langs].forEach(lang=>{
+    const styles=[...new Set(CATALOG.filter(t=>t.lang===lang).map(t=>t.style))];
+    const h=document.createElement("p"); h.className="langhead"; h.textContent=lang; wrap.appendChild(h);
+    const chips=document.createElement("div"); chips.className="chips";
+    styles.forEach(st=>{
+      const sel=(prefs.styles[lang]||new Set()).has(st);
+      const c=document.createElement("button"); c.className="chip"+(sel?" sel":""); c.textContent=st;
+      c.onclick=()=>{
+        prefs.styles[lang]=prefs.styles[lang]||new Set();
+        prefs.styles[lang].has(st)?prefs.styles[lang].delete(st):prefs.styles[lang].add(st);
+        renderStyles();
+      };
+      chips.appendChild(c);
+    });
+    wrap.appendChild(chips);
+  });
+}
+$("toStep3").onclick=()=>gotoStep(3);
+
+let artistShowAll=false;
+function artistPool(){
+  const names=new Set();
+  CATALOG.filter(t=>prefs.langs.has(t.lang)).forEach(t=>t.artist.split("·").forEach(a=>names.add(a.trim())));
+  return [...names].sort();
+}
+function renderArtists(){
+  const q=$("artistSearch").value.trim().toLowerCase();
+  let pool=artistPool().filter(a=>!q||a.toLowerCase().includes(q));
+  if(!artistShowAll && !q) pool=pool.slice(0,10);
+  const wrap=$("artistChips"); wrap.innerHTML="";
+  if(!pool.length){ wrap.innerHTML='<p class="mut small">No artists match that search.</p>'; return; }
+  pool.forEach(a=>{
+    const c=document.createElement("button"); c.className="chip"+(prefs.artists.has(a)?" sel":""); c.textContent=a;
+    c.onclick=()=>{ prefs.artists.has(a)?prefs.artists.delete(a):prefs.artists.add(a); renderArtists(); };
+    wrap.appendChild(c);
+  });
+}
+$("artistSearch").addEventListener("input",renderArtists);
+$("artistShowAll").onclick=e=>{ artistShowAll=!artistShowAll; e.target.textContent=artistShowAll?"Show fewer":"Show all"; renderArtists(); };
+$("artistSkip").onclick=()=>{ prefs.artists.clear(); gotoStep(4); };
+$("toStep4").onclick=()=>gotoStep(4);
+
+function renderVibes(){
+  const wrap=$("vibeOpts"); wrap.innerHTML="";
+  VIBES.forEach(v=>{
+    const b=document.createElement("button"); b.className="opt"+(prefs.vibe===v.key?" sel":"");
+    b.innerHTML=`<span class="tick">✓</span><h3>${v.label}</h3><p>${v.desc}</p>`;
+    b.onclick=()=>{ prefs.vibe=v.key; renderVibes(); setTimeout(()=>gotoStep(5),220); };
+    wrap.appendChild(b);
+  });
+}
+function renderSizes(){
+  const wrap=$("sizeOpts"); wrap.innerHTML="";
+  SIZES.forEach(s=>{
+    const b=document.createElement("button"); b.className="opt"+(prefs.size===s.key?" sel":"");
+    b.innerHTML=`<span class="tick">✓</span><h3>${s.label}</h3><p>${s.desc}</p>`;
+    b.onclick=()=>{ prefs.size=s.key; renderSizes(); setTimeout(buildSetAndShow,220); };
+    wrap.appendChild(b);
+  });
+}
+
+/* ================= SET BUILDER ================= */
+function scoreTrack(t){
+  const vibe=VIBES.find(v=>v.key===prefs.vibe)||VIBES[0];
+  let s = 10 - Math.abs(t.energy - vibe.target)*2.2;          // energy fit
+  if(prefs.vibe==="romantic" && t.style==="Romantic") s+=6;
+  if(prefs.vibe==="wedding" && t.energy>=4) s+=2;
+  const st=prefs.styles[t.lang];
+  if(st && st.size) s += st.has(t.style) ? 5 : -8;             // style picks
+  if([...prefs.artists].some(a=>t.artist.includes(a))) s+=7;  // favourite artists
+  s += Math.random()*3;                                        // shuffle spice
+  return s;
+}
+function pickTracks(excludeIds,limit){
+  const count=limit||(SIZES.find(s=>s.key===prefs.size)||SIZES[1]).count;
+  let pool=CATALOG.filter(t=>prefs.langs.has(t.lang) && !(excludeIds||[]).includes(t.id));
+  if(pool.length<count) pool=CATALOG.filter(t=>!(excludeIds||[]).includes(t.id)); // widen if room is narrow
+  const ranked=pool.map(t=>({t,s:scoreTrack(t)})).sort((a,b)=>b.s-a.s).slice(0,count).map(x=>x.t);
+  /* energy arc: open strong, peak mid-set, close on an anthem */
+  ranked.sort((a,b)=>a.energy-b.energy);
+  const arc=[]; ranked.forEach((t,i)=>{ i%2?arc.push(t):arc.unshift(t); });
+  return arc.map(t=>t.id);
+}
+function buildSetAndShow(){
+  setList=pickTracks([]);
+  stats={};
+  renderSetList();
+  showView("setlist");
+}
+function energyBars(e){
+  let h='<span class="energy" title="Energy '+e+'/5">';
+  for(let i=1;i<=5;i++) h+=`<i class="${i<=e?"on":""}" style="height:${4+i*3}px"></i>`;
+  return h+"</span>";
+}
+function renderSetList(){
+  const wrap=$("setRows"); wrap.innerHTML="";
+  if(!setList.length){ wrap.innerHTML='<div class="empty">No songs yet — go back and widen the room.</div>'; return; }
+  setList.forEach((id,idx)=>{
+    const t=byId(id); if(!t) return;
+    const row=document.createElement("div"); row.className="setrow"; row.draggable=true; row.dataset.idx=idx;
+    row.innerHTML=`
+      <span class="grip" title="Drag to reorder">⠿</span>
+      <img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="">
+      <div class="meta">
+        <span class="badge">${t.lang}</span><span class="badge">${t.style}</span><span class="badge">${t.year}</span>
+        <h3>${idx+1}. ${esc(t.title)}</h3><p>${esc(t.artist)}</p>
+      </div>
+      <span class="hook">hook <b>${fmt(t.hook[0])}–${fmt(t.hook[1])}</b></span>
+      ${energyBars(t.energy)}
+      <button class="iconbtn" data-move="-1" title="Move up" aria-label="Move ${esc(t.title)} up">↑</button>
+      <button class="iconbtn" data-move="1" title="Move down" aria-label="Move ${esc(t.title)} down">↓</button>
+      <button class="iconbtn" data-remove="1" title="Remove from set" aria-label="Remove ${esc(t.title)}">✕</button>`;
+    row.querySelector("[data-remove]").onclick=()=>{ setList.splice(idx,1); renderSetList(); };
+    row.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>{
+      const to=idx+ +b.dataset.move;
+      if(to<0||to>=setList.length) return;
+      [setList[idx],setList[to]]=[setList[to],setList[idx]]; renderSetList();
+    });
+    row.addEventListener("dragstart",e=>{ row.classList.add("dragging"); e.dataTransfer.setData("text/plain",idx); });
+    row.addEventListener("dragend",()=>row.classList.remove("dragging"));
+    row.addEventListener("dragover",e=>{ e.preventDefault(); row.classList.add("dragover"); });
+    row.addEventListener("dragleave",()=>row.classList.remove("dragover"));
+    row.addEventListener("drop",e=>{
+      e.preventDefault(); row.classList.remove("dragover");
+      const from=+e.dataTransfer.getData("text/plain"), to=idx;
+      if(from===to||isNaN(from)) return;
+      const [moved]=setList.splice(from,1); setList.splice(to,0,moved); renderSetList();
+    });
+    wrap.appendChild(row);
+  });
+  const mins=setList.reduce((a,id)=>a+(byId(id).hook[1]-byId(id).hook[0]),0);
+  $("setSub").textContent=`${setList.length} songs · about ${Math.round(mins/60)} minutes of hooks · drag to reorder, ✕ to remove.`;
+}
+$("reshuffleBtn").onclick=()=>{ setList=pickTracks([]); renderSetList(); toast("Fresh picks, same room."); };
+$("editPrefsBtn").onclick=()=>{ showView("wizard"); gotoStep(1); };
+$("playSetBtn").onclick=()=>startParty();
+
+/* request a song */
+function renderRequests(){
+  const reqs=store.get("requests",[]);
+  $("requestList").innerHTML = reqs.length
+    ? '<p class="small mut" style="margin:0 0 8px">Saved requests:</p>'+reqs.map(r=>`<span class="badge" style="margin-bottom:6px">${esc(r)}</span>`).join("")
+    : "";
+}
+$("requestForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const q=$("requestInput").value.trim(); if(!q) return;
+  const hit=CATALOG.find(t=>(t.title+" "+t.artist).toLowerCase().includes(q.toLowerCase()));
+  if(hit && !setList.includes(hit.id)){ setList.push(hit.id); renderSetList(); toast(`"${hit.title}" added to the set.`); }
+  else if(hit){ toast(`"${hit.title}" is already in the set.`); }
+  else{
+    const reqs=store.get("requests",[]); reqs.push(q); store.set("requests",reqs); renderRequests();
+    toast("Request saved — we'll tune its hook soon.");
+  }
+  $("requestInput").value="";
+});
+
+/* ================= HOME ACTIONS / PRESETS ================= */
+function startWizard(){ renderLangs(); renderVibes(); renderSizes(); showView("wizard"); gotoStep(1); }
+$("startPartyBtn").onclick=()=>{ document.body.dataset.theme="default"; prefs.preset=null; startWizard(); };
+$("surpriseBtn").onclick=()=>{
+  document.body.dataset.theme="default"; prefs.preset=null;
+  prefs.langs=new Set(LANGS); prefs.styles={}; prefs.artists.clear();
+  prefs.vibe=VIBES[Math.floor(Math.random()*VIBES.length)].key; prefs.size="house";
+  buildSetAndShow(); toast("Surprise set built. No take-backs.");
+};
+$("presetXmas").onclick=()=>{
+  document.body.dataset.theme="christmas"; prefs.preset="christmas";
+  prefs.langs=new Set(["Hindi","Punjabi"]); prefs.styles={}; prefs.vibe="full-party";
+  $("setKicker").textContent="Christmas party preset"; $("setTitle").textContent="🎄 Christmas set list";
+  startWizard(); toast("Christmas skin on. Snow included.");
+};
+$("presetShaadi").onclick=()=>{ $("shaadiModal").classList.add("on"); };
+$("shaadiCancel").onclick=()=>$("shaadiModal").classList.remove("on");
+(function(){
+  const wrap=$("shaadiOpts");
+  SHAADI_FNS.forEach(fn=>{
+    const b=document.createElement("button"); b.className="opt";
+    b.innerHTML=`<h3>${fn.label}</h3><p>${fn.desc}</p>`;
+    b.onclick=()=>{
+      $("shaadiModal").classList.remove("on");
+      document.body.dataset.theme="shaadi"; prefs.preset="shaadi-"+fn.key;
+      prefs.langs=new Set(["Hindi","Punjabi"]); prefs.styles={}; prefs.vibe=fn.vibe;
+      $("setKicker").textContent="Shaadi mode · "+fn.label; $("setTitle").textContent="💃 "+fn.label+" set list";
+      startWizard(); toast(fn.label+" mode. Pink lights on.");
+    };
+    wrap.appendChild(b);
+  });
+})();
+
+/* ================= TWO-DECK PLAYER ================= */
+let ytReady=false, decks=[null,null], deckReady=[false,false];
+let activeDeck=0, playIdx=0, fullMode=false, paused=false, partyOn=false;
+let tickTimer=null, endArmed=false, endTimer=null;
+
+window.onYouTubeIframeAPIReady=function(){ ytReady=true; };
+function ensureDecks(cb){
+  if(decks[0]&&decks[1]){ cb(); return; }
+  const make=()=>{
+    if(!ytReady||!window.YT||!YT.Player){ setTimeout(make,200); return; }
+    ["deckA","deckB"].forEach((el,i)=>{
+      decks[i]=new YT.Player(el,{width:"100%",height:"100%",
+        playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,modestbranding:1},
+        events:{
+          onReady:()=>{ deckReady[i]=true; if(deckReady[0]&&deckReady[1]) cb(); },
+          onStateChange:e=>onDeckState(i,e),
+          onError:()=>{ if(partyOn&&i===activeDeck) toast("That video won't embed — skipping."); if(partyOn&&i===activeDeck) advance("skipped"); }
+        }});
+    });
+  };
+  make();
+}
+function curTrack(){ return byId(setList[playIdx]); }
+function nextTrack(){ return byId(setList[playIdx+1]); }
+
+function startParty(){
+  if(!setList.length){ toast("Build a set first."); return; }
+  stats={}; playIdx=0; fullMode=false; paused=false; partyOn=true; activeDeck=0;
+  $("view-player").classList.add("on"); showDeck(0);
+  document.body.style.overflow="hidden";
+  ensureDecks(()=>{
+    loadDeck(0,setList[0],true);
+    if(setList[1]) cueDeck(1,setList[1]);
+    updatePlayerUI(); startTicker();
+  });
+  updatePlayerUI();
+}
+function loadDeck(d,id,play){
+  const t=byId(id); if(!t||!decks[d]) return;
+  decks[d].loadVideoById({videoId:id,startSeconds:t.hook[0]});
+  decks[d].setVolume(100);
+  if(!play) decks[d].pauseVideo();
+}
+function cueDeck(d,id){
+  const t=byId(id); if(!t||!decks[d]) return;
+  decks[d].cueVideoById({videoId:id,startSeconds:t.hook[0]});
+  decks[d].setVolume(0);
+}
+function showDeck(d){
+  $("deckWrapA").classList.toggle("live",d===0);
+  $("deckWrapB").classList.toggle("live",d===1);
+}
+function updatePlayerUI(){
+  const t=curTrack(); if(!t) return;
+  $("pLang").textContent=t.lang; $("pStyle").textContent=t.style;
+  $("pPos").textContent=(playIdx+1)+" / "+setList.length;
+  $("pTitle").textContent=t.title; $("pArtist").textContent=t.artist+" · "+t.year;
+  const n=nextTrack();
+  $("pNext").innerHTML = n?`Up next: <b>${esc(n.title)}</b> (${esc(n.lang)})`:"Last song of the set";
+  $("tHook").textContent="Hook "+fmt(t.hook[0])+"–"+fmt(t.hook[1])+(fullMode?" · playing full song":"");
+  $("fullBtn").textContent=fullMode?"Back to hook mode":"Play full song";
+  $("pauseBtn").textContent=paused?"▶ Resume":"⏸ Pause";
+  $("pauseOverlay").classList.toggle("on",paused);
+  buildWave(t);
+}
+function buildWave(t){
+  /* deterministic pseudo-waveform per song */
+  let seed=0; for(const c of t.id) seed=(seed*31+c.charCodeAt(0))>>>0;
+  const rnd=()=>{ seed=(seed*1103515245+12345)>>>0; return seed/4294967296; };
+  const bars=$("waveBars"); bars.innerHTML="";
+  for(let i=0;i<90;i++){ const b=document.createElement("i");
+    b.style.height=(18+rnd()*72)+"%"; bars.appendChild(b); }
+  positionWave();
+}
+function positionWave(){
+  const p=decks[activeDeck]; const t=curTrack(); if(!p||!t||!p.getDuration) return;
+  const dur=p.getDuration()||0, cur=p.getCurrentTime()||0;
+  if(dur>0){
+    $("hookSeg").style.left=(t.hook[0]/dur*100)+"%";
+    $("hookSeg").style.width=((t.hook[1]-t.hook[0])/dur*100)+"%";
+    $("playhead").style.left=(cur/dur*100)+"%";
+    const bars=$("waveBars").children;
+    for(let i=0;i<bars.length;i++) bars[i].classList.toggle("played", i/bars.length<=cur/dur);
+    $("tCur").textContent=fmt(cur); $("tDur").textContent=fmt(dur);
+  }
+}
+$("wave").addEventListener("click",e=>{
+  const p=decks[activeDeck]; if(!p||!p.getDuration) return;
+  const r=$("wave").getBoundingClientRect();
+  const frac=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));
+  p.seekTo(frac*p.getDuration(),true);
+});
+function startTicker(){
+  clearInterval(tickTimer);
+  tickTimer=setInterval(()=>{
+    if(!partyOn||paused) return;
+    positionWave();
+    const p=decks[activeDeck], t=curTrack();
+    if(!p||!t||!p.getCurrentTime) return;
+    if(!fullMode && p.getCurrentTime()>=t.hook[1]) advance("played");
+  },250);
+}
+function crossfadeToNext(){
+  const from=activeDeck, to=1-activeDeck;
+  const nextId=setList[playIdx];
+  /* the standby deck should already be cued at the hook; make sure */
+  const standby=decks[to];
+  try{
+    const data=standby.getVideoData&&standby.getVideoData();
+    if(!data||data.video_id!==nextId) loadDeck(to,nextId,true);
+    else { standby.seekTo(byId(nextId).hook[0],true); standby.playVideo(); }
+  }catch(e){ loadDeck(to,nextId,true); }
+  /* volume crossfade ~1.2s */
+  let step=0; const steps=12;
+  const fade=setInterval(()=>{
+    step++;
+    try{ decks[from].setVolume(Math.max(0,100-(100/steps)*step));
+         decks[to].setVolume(Math.min(100,(100/steps)*step)); }catch(e){}
+    if(step>=steps){ clearInterval(fade); try{decks[from].pauseVideo();}catch(e){} }
+  },100);
+  activeDeck=to; showDeck(to);
+  const after=setList[playIdx+1];
+  if(after) setTimeout(()=>cueDeck(from,after),1400);
+}
+function advance(how){
+  const t=curTrack(); if(t) stats[t.id]=how;
+  if(playIdx>=setList.length-1){ endParty(); return; }
+  playIdx++; fullMode=false;
+  crossfadeToNext();
+  updatePlayerUI();
+}
+function onDeckState(d,e){
+  if(!partyOn||d!==activeDeck) return;
+  if(e.data===YT.PlayerState.ENDED) advance(fullMode?"full":"played");
+}
+$("skipBtn").onclick=()=>advance("skipped");
+$("fullBtn").onclick=()=>{
+  const p=decks[activeDeck], t=curTrack(); if(!p||!t) return;
+  fullMode=!fullMode;
+  if(fullMode){ p.seekTo(0,true); p.playVideo(); toast("Full song. The deck waits."); }
+  else { p.seekTo(t.hook[0],true); p.playVideo(); }
+  updatePlayerUI();
+};
+function setPaused(v){
+  paused=v;
+  const p=decks[activeDeck];
+  if(p){ v?p.pauseVideo():p.playVideo(); }
+  updatePlayerUI();
+}
+$("pauseBtn").onclick=()=>setPaused(!paused);
+$("pauseOverlay").onclick=()=>setPaused(false);
+document.addEventListener("keydown",e=>{
+  if(!partyOn) return;
+  if(e.code==="Space" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault(); setPaused(!paused);
+  }
+});
+$("endBtn").onclick=()=>{
+  if(!endArmed){
+    endArmed=true; $("endBtn").textContent="Tap again to end";
+    endTimer=setTimeout(()=>{ endArmed=false; $("endBtn").textContent="End party"; },3000);
+    return;
+  }
+  clearTimeout(endTimer); endArmed=false; $("endBtn").textContent="End party";
+  const t=curTrack(); if(t&&!stats[t.id]) stats[t.id]="played";
+  endParty();
+};
+function endParty(){
+  partyOn=false; clearInterval(tickTimer);
+  decks.forEach(d=>{ try{d&&d.pauseVideo();}catch(e){} });
+  $("view-player").classList.remove("on");
+  document.body.style.overflow="";
+  renderRecap(); showView("recap");
+}
+
+/* CHANGE preferences mid-party */
+function renderChangeModal(){
+  const lw=$("changeLangs"); lw.innerHTML="";
+  LANGS.forEach(lang=>{
+    const c=document.createElement("button"); c.className="chip"+(prefs.langs.has(lang)?" sel":""); c.textContent=lang;
+    c.onclick=()=>{ prefs.langs.has(lang)?prefs.langs.delete(lang):prefs.langs.add(lang); renderChangeModal(); };
+    lw.appendChild(c);
+  });
+  const vw=$("changeVibes"); vw.innerHTML="";
+  VIBES.forEach(v=>{
+    const c=document.createElement("button"); c.className="chip"+(prefs.vibe===v.key?" sel":""); c.textContent=v.label;
+    c.onclick=()=>{ prefs.vibe=v.key; renderChangeModal(); };
+    vw.appendChild(c);
+  });
+}
+$("changeBtn").onclick=()=>{ renderChangeModal(); $("changeModal").classList.add("on"); };
+$("changeCancel").onclick=()=>$("changeModal").classList.remove("on");
+$("changeApply").onclick=()=>{
+  if(!prefs.langs.size){ toast("Keep at least one language."); return; }
+  $("changeModal").classList.remove("on");
+  const currentId=setList[playIdx];
+  const remaining=setList.length-playIdx-1;
+  const rest=pickTracks([currentId], remaining>0?remaining:5);
+  setList=[...setList.slice(0,playIdx+1), ...rest];
+  const standby=1-activeDeck;
+  if(setList[playIdx+1]) cueDeck(standby,setList[playIdx+1]);
+  updatePlayerUI();
+  toast("Room changed. Current song carries over, rest re-picked.");
+};
+
+/* ================= RECAP / SAVE ================= */
+function renderRecap(){
+  let played=0,skipped=0,full=0;
+  const rows=$("recapRows"); rows.innerHTML="";
+  setList.forEach((id,i)=>{
+    const t=byId(id); if(!t) return;
+    const s=stats[id]||"not reached";
+    if(s==="played")played++; if(s==="skipped")skipped++; if(s==="full")full++;
+    const row=document.createElement("div"); row.className="setrow";
+    row.innerHTML=`<img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="">
+      <div class="meta"><span class="badge">${t.lang}</span><h3>${i+1}. ${esc(t.title)}</h3><p>${esc(t.artist)}</p></div>
+      <span class="hook"><b>${s==="full"?"played in full":s}</b></span>${energyBars(t.energy)}`;
+    rows.appendChild(row);
+  });
+  $("recapPlayed").textContent=played; $("recapSkipped").textContent=skipped; $("recapFull").textContent=full;
+}
+$("saveSetForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("saveSetName").value.trim(); if(!name) return;
+  const sets=store.get("sets",[]);
+  sets.unshift({name,ids:[...setList],savedAt:new Date().toISOString(),preset:prefs.preset});
+  store.set("sets",sets);
+  $("saveSetName").value="";
+  toast(`"${name}" saved to My Sets on this device.`);
+});
+$("recapAgainBtn").onclick=()=>startParty();
+$("recapHomeBtn").onclick=()=>showView("home");
+$("recapMySetsBtn").onclick=()=>showView("mysets");
+
+/* ================= MY SETS ================= */
+function renderMySets(){
+  const sets=store.get("sets",[]);
+  const wrap=$("savedSets"); wrap.innerHTML="";
+  if(!sets.length){
+    wrap.innerHTML='<div class="empty">No saved sets yet.<br>Finish a party and save the set — it lives here, on this device, no sign-in needed.</div>';
+    return;
+  }
+  sets.forEach((s,idx)=>{
+    const row=document.createElement("div"); row.className="savedrow";
+    const date=new Date(s.savedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+    row.innerHTML=`<div style="flex:1;min-width:200px">
+        <h3>${esc(s.name)}</h3>
+        <p class="mut small" style="margin:4px 0 0">${s.ids.length} songs · saved ${date}${s.preset?" · "+esc(s.preset):""}</p>
+        <p class="mut small" style="margin:2px 0 0">${s.ids.map(id=>byId(id)?esc(byId(id).title):"").filter(Boolean).join(" → ")}</p>
+      </div>
+      <button class="btn small" data-act="play">▶ Play again</button>
+      <button class="btn ghost small" data-act="rename">Rename</button>
+      <button class="btn danger small" data-act="delete">Delete</button>`;
+    row.querySelector('[data-act="play"]').onclick=()=>{
+      setList=s.ids.filter(id=>byId(id)); stats={};
+      $("setTitle").textContent=s.name; renderSetList(); startParty();
+    };
+    row.querySelector('[data-act="rename"]').onclick=()=>{
+      const name=prompt("Rename this set:",s.name);
+      if(name&&name.trim()){ const all=store.get("sets",[]); all[idx].name=name.trim(); store.set("sets",all); renderMySets(); }
+    };
+    row.querySelector('[data-act="delete"]').onclick=()=>{
+      const all=store.get("sets",[]); all.splice(idx,1); store.set("sets",all); renderMySets();
+      toast("Set deleted.");
+    };
+    wrap.appendChild(row);
+  });
+}
+
+/* ================= SONG LISTS ================= */
+function renderLists(){
+  const wrap=$("langLists"); wrap.innerHTML="";
+  LANGS.forEach(lang=>{
+    const tracks=CATALOG.filter(t=>t.lang===lang);
+    const sec=document.createElement("div"); sec.className="langsec";
+    sec.innerHTML=`<div class="row"><div><p class="kicker">${tracks.length} songs</p>
+      <h2 style="margin:4px 0">${lang}</h2></div><span class="spacer"></span>
+      <button class="btn small">▶ Play these songs</button></div>
+      <div class="grid"></div>`;
+    sec.querySelector("button").onclick=()=>{
+      setList=tracks.map(t=>t.id); stats={};
+      $("setKicker").textContent="Song list"; $("setTitle").textContent=lang+" set list";
+      renderSetList(); startParty();
+    };
+    const grid=sec.querySelector(".grid");
+    tracks.forEach(t=>{
+      const c=document.createElement("div"); c.className="tcard";
+      c.innerHTML=`<img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="">
+        <div><span class="badge">${t.style}</span><span class="badge">${t.year}</span>
+        <h3>${esc(t.title)}</h3><p>${esc(t.artist)}</p>
+        <p style="margin-top:8px" class="hook">hook <b>${fmt(t.hook[0])}–${fmt(t.hook[1])}</b></p>
+        <div style="margin-top:8px">${energyBars(t.energy)}</div></div>`;
+      grid.appendChild(c);
+    });
+    wrap.appendChild(sec);
+  });
+  SOON_LANGS.forEach(lang=>{
+    const sec=document.createElement("div"); sec.className="langsec";
+    sec.innerHTML=`<p class="kicker">Coming soon</p><h2 style="margin:4px 0">${lang}</h2>
+      <div class="empty" style="margin-top:14px">${lang} hooks are being tuned — check Help Tune to speed it up.</div>`;
+    wrap.appendChild(sec);
+  });
+}
+
+/* ================= HELP TUNE ================= */
+let tuneTrack=null, tunePlayer=null, tuneReady=false, tuneHook=null, tuneDur=240;
+let tuneCountdownTimer=null, tuneAdjusting=false;
+function initTune(){
+  if(!tuneTrack) pickTuneTrack();
+  if(!tunePlayer){
+    const make=()=>{
+      if(!ytReady||!window.YT||!YT.Player){ setTimeout(make,200); return; }
+      tunePlayer=new YT.Player("tunePlayer",{width:"100%",height:"100%",
+        playerVars:{playsinline:1,rel:0},
+        events:{onReady:()=>{ tuneReady=true; loadTuneTrack(); }}});
+    };
+    make();
+  } else if(tuneReady){ loadTuneTrack(); }
+}
+function pickTuneTrack(){
+  const pool=CATALOG.filter(t=>!tuneTrack||t.id!==tuneTrack.id);
+  tuneTrack=pool[Math.floor(Math.random()*pool.length)];
+  tuneHook=[...tuneTrack.hook]; tuneAdjusting=false;
+}
+function loadTuneTrack(){
+  const t=tuneTrack;
+  $("tuneLang").textContent=t.lang; $("tuneStyle").textContent=t.style;
+  $("tuneTitle").textContent=t.title; $("tuneArtist").textContent=t.artist+" · "+t.year;
+  $("tuneYesBtn").disabled=true; $("tuneNoBtn").disabled=true;
+  $("tuneSaveRow").style.display="none"; $("tuneCountdown").style.display="none";
+  $("tuneHint").textContent="Listen first — the vote unlocks when the countdown ends. Choose “Not quite” and drag the hook window to where the drop really is.";
+  if(tunePlayer&&tuneReady){
+    tunePlayer.cueVideoById({videoId:t.id,startSeconds:tuneHook[0]});
+    setTimeout(()=>{ const d=tunePlayer.getDuration&&tunePlayer.getDuration(); if(d>0){ tuneDur=d; drawTuneHook(); } },900);
+  }
+  drawTuneHook();
+}
+function drawTuneHook(){
+  const el=$("tuneHook");
+  el.style.left=(tuneHook[0]/tuneDur*100)+"%";
+  el.style.width=((tuneHook[1]-tuneHook[0])/tuneDur*100)+"%";
+  $("tuneHookLabel").textContent=fmt(tuneHook[0])+"–"+fmt(tuneHook[1])+
+    (tunedHooks[tuneTrack.id]?" (your tuned hook)":" (proposed)");
+  $("tuneDur").textContent=fmt(tuneDur);
+}
+$("tuneNextBtn").onclick=()=>{ pickTuneTrack(); loadTuneTrack(); };
+$("tuneListenBtn").onclick=()=>{
+  if(!tuneReady){ toast("Player still loading — one second."); return; }
+  tunePlayer.loadVideoById({videoId:tuneTrack.id,startSeconds:tuneHook[0]});
+  const d=tunePlayer.getDuration&&tunePlayer.getDuration(); if(d>0){ tuneDur=d; drawTuneHook(); }
+  let left=Math.min(10,Math.max(3,tuneHook[1]-tuneHook[0]));
+  const cd=$("tuneCountdown"); cd.style.display="block"; cd.textContent=left;
+  $("tuneYesBtn").disabled=true; $("tuneNoBtn").disabled=true;
+  clearInterval(tuneCountdownTimer);
+  tuneCountdownTimer=setInterval(()=>{
+    left--; cd.textContent=Math.max(0,left);
+    if(left<=0){
+      clearInterval(tuneCountdownTimer); cd.style.display="none";
+      try{tunePlayer.pauseVideo();}catch(e){}
+      $("tuneYesBtn").disabled=false; $("tuneNoBtn").disabled=false;
+      $("tuneHint").textContent="That's the proposed drop. Does it land?";
+    }
+  },1000);
+};
+$("tuneYesBtn").onclick=()=>{
+  tunedHooks[tuneTrack.id]=[...tuneHook]; store.set("hooks",tunedHooks);
+  toast(`Hook confirmed for "${tuneTrack.title}". Thanks, aux hero.`);
+  pickTuneTrack(); loadTuneTrack();
+};
+$("tuneNoBtn").onclick=()=>{
+  tuneAdjusting=true;
+  $("tuneSaveRow").style.display="flex";
+  $("tuneHint").textContent="Drag the highlighted window along the timeline to where the drop really starts, then save. Press Listen to preview your version.";
+};
+$("tuneSaveBtn").onclick=()=>{
+  tuneTrack.hook=[...tuneHook];
+  tunedHooks[tuneTrack.id]=[...tuneHook]; store.set("hooks",tunedHooks);
+  toast(`Your hook for "${tuneTrack.title}" is saved on this device.`);
+  drawTuneHook();
+};
+$("tuneResetBtn").onclick=()=>{
+  delete tunedHooks[tuneTrack.id]; store.set("hooks",tunedHooks);
+  tuneTrack.hook=[...DEFAULT_HOOKS[tuneTrack.id]];
+  tuneHook=[...DEFAULT_HOOKS[tuneTrack.id]];
+  tuneAdjusting=false; $("tuneSaveRow").style.display="none";
+  loadTuneTrack();
+  toast("Back to the proposed hook.");
+};
+/* drag the hook window */
+(function(){
+  const el=$("tuneHook"), track=$("tuneTrack");
+  let dragging=false,startX=0,startHook=null;
+  const pos=e=>e.touches?e.touches[0].clientX:e.clientX;
+  const down=e=>{ if(!tuneAdjusting){ toast("Hit “Not quite” first, then drag."); return; }
+    dragging=true; startX=pos(e); startHook=[...tuneHook]; e.preventDefault(); };
+  const move=e=>{ if(!dragging) return;
+    const r=track.getBoundingClientRect();
+    const delta=(pos(e)-startX)/r.width*tuneDur;
+    const len=startHook[1]-startHook[0];
+    let s=Math.min(Math.max(0,startHook[0]+delta),Math.max(0,tuneDur-len));
+    tuneHook=[Math.round(s),Math.round(s+len)]; drawTuneHook(); };
+  const up=()=>{ dragging=false; };
+  el.addEventListener("mousedown",down); el.addEventListener("touchstart",down,{passive:false});
+  window.addEventListener("mousemove",move); window.addEventListener("touchmove",move,{passive:true});
+  window.addEventListener("mouseup",up); window.addEventListener("touchend",up);
+})();
+
+/* ================= INIT ================= */
+renderLangs(); renderVibes(); renderSizes(); renderRequests();
+</script>
+</body>
+</html>
