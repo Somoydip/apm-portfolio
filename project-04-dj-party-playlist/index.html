@@ -50,7 +50,7 @@
   <section class="hero">
     <div class="tag">No downloads · No ads · Pure party</div>
     <h1>Turn any room into<br><span class="grad">the dance floor.</span></h1>
-    <p class="sub">A DJ deck that generates live electronic tracks in your browser with the Web Audio API — pick a vibe, ride the crossfader, twist the filter, and keep the party moving.</p>
+    <p class="sub">A DJ deck that generates live Indian party tracks in your browser — Bollywood, bhangra, garba, Goa trance and Sufi house with the Web Audio API — pick a vibe, ride the crossfader, twist the filter, and keep the party moving.</p>
     <div class="lights" id="lights"></div>
   </section>
 
@@ -58,9 +58,9 @@
     <div class="now">
       <div class="vinyl" id="vinyl"></div>
       <div>
-        <span class="badge" id="genre">House</span><span class="badge" id="bpm">124 BPM</span><span class="badge" id="key">A minor</span>
-        <h2 id="title">Midnight Drive</h2>
-        <p id="desc">Deep house groove with a rolling bassline.</p>
+        <span class="badge" id="genre">Bollywood House</span><span class="badge" id="bpm">126 BPM</span><span class="badge" id="key">D major</span>
+        <h2 id="title">Bollywood Bounce</h2>
+        <p id="desc">Big Bollywood-style hook over a house groove — shaadi dance floor energy.</p>
       </div>
     </div>
     <canvas id="viz" width="1100" height="220"></canvas>
@@ -73,7 +73,7 @@
     </div>
     <div class="sliders">
       <div class="ctl"><label><span>Volume</span><span id="volVal">80%</span></label><input id="volume" type="range" min="0" max="100" value="80"></div>
-      <div class="ctl"><label><span>Tempo</span><span id="tempoVal">124 BPM</span></label><input id="tempo" type="range" min="90" max="150" value="124"></div>
+      <div class="ctl"><label><span>Tempo</span><span id="tempoVal">126 BPM</span></label><input id="tempo" type="range" min="90" max="150" value="126"></div>
       <div class="ctl"><label><span>Filter</span><span id="filterVal">Open</span></label><input id="filter" type="range" min="200" max="12000" value="12000"></div>
       <div class="ctl"><label><span>Energy</span><span id="energyVal">70%</span></label><input id="energy" type="range" min="0" max="100" value="70"></div>
     </div>
@@ -86,14 +86,14 @@
 
 <script>
 const TRACKS=[
- {title:"Midnight Drive",genre:"Deep House",bpm:124,key:"A minor",root:55,scale:[0,3,7,10,12],desc:"Deep house groove with a rolling bassline.",hue:265},
- {title:"Neon Skyline",genre:"Tech House",bpm:126,key:"C minor",root:65.41,scale:[0,3,7,10,12],desc:"Punchy tech-house drums and a hypnotic hook.",hue:190},
- {title:"Golden Hour",genre:"Disco House",bpm:118,key:"F major",root:87.31,scale:[0,4,7,11,12],desc:"Sunny disco chords for the golden-hour set.",hue:35},
- {title:"Warehouse 4AM",genre:"Techno",bpm:132,key:"D minor",root:73.42,scale:[0,3,7,10,12],desc:"Dark warehouse techno, relentless and raw.",hue:280},
- {title:"Tropical Static",genre:"Tropical House",bpm:112,key:"G major",root:98,scale:[0,4,7,11,14],desc:"Breezy tropical plucks over a summer groove.",hue:150},
- {title:"Bassline Confession",genre:"UK Garage",bpm:130,key:"E minor",root:82.41,scale:[0,3,7,10,14],desc:"Skippy garage rhythm with a sub-heavy bassline.",hue:320},
- {title:"Strobe Theory",genre:"Electro",bpm:128,key:"B minor",root:61.74,scale:[0,3,7,10,12],desc:"Electro stabs and strobe-light energy.",hue:210},
- {title:"Last Song Energy",genre:"Progressive",bpm:122,key:"A major",root:110,scale:[0,4,7,11,12],desc:"Emotional progressive closer for the final track.",hue:0},
+ {title:"Bollywood Bounce",genre:"Bollywood House",bpm:126,key:"D major",root:73.42,scale:[0,2,4,7,9,12],desc:"Big Bollywood-style hook over a house groove — shaadi dance floor energy.",hue:330},
+ {title:"Punjabi Dhol Drop",genre:"Bhangra EDM",bpm:132,key:"E major",root:82.41,scale:[0,2,4,7,9,12],desc:"Dhol-driven bhangra rhythm meets festival EDM.",hue:25},
+ {title:"Desi Bassline",genre:"Desi Bass",bpm:128,key:"A minor",root:55,scale:[0,3,5,7,10,12],desc:"Mumbai club bassline with a desi synth riff.",hue:265},
+ {title:"Monsoon Raga",genre:"Carnatic Fusion",bpm:118,key:"Raga Bhairavi",root:65.41,scale:[0,1,4,5,7,8,11,12],desc:"Raga-inspired melody floating over deep house chords.",hue:190},
+ {title:"Garba Groove",genre:"Garba Fusion",bpm:124,key:"G major",root:98,scale:[0,2,4,7,9,12],desc:"Navratri garba claps and dandiya rhythm, remixed.",hue:45},
+ {title:"Goa Sunrise",genre:"Goa Trance",bpm:138,key:"F# minor",root:92.5,scale:[0,3,5,7,10,12],desc:"Goa beach-party trance for the sunrise set.",hue:150},
+ {title:"Tollywood Thunder",genre:"Tollywood EDM",bpm:130,key:"C major",root:65.41,scale:[0,2,4,7,9,12],desc:"Hyderabad mass-beat energy with festival drops.",hue:0},
+ {title:"Sufi Soul Session",genre:"Sufi House",bpm:116,key:"Raga Yaman",root:87.31,scale:[0,2,4,6,7,9,11,12],desc:"Soulful Sufi-inspired melody over a warm house groove.",hue:280},
 ];
 let ctx,master,filterNode,analyser,playing=false,step=0,nextTime=0,timer=null,current=0,dropBoost=1;
 const $=id=>document.getElementById(id);
@@ -136,6 +136,7 @@ function schedule(){
     const s=step%16, bar=Math.floor(step/16)%4, time=nextTime;
     if(s%4===0)kick(time);
     if(s===4||s===12)clap(time);
+    if([0,3,6,8,11,14].includes(s)&&energy>.55)kick(time+0.001); // dhol-style extra hits
     if(s%2===0)hat(time,s===14);
     if(energy>.35&&s%4===2)hat(time,false);
     const bassPattern=[0,0,7,0,10,0,7,3];

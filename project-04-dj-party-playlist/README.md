@@ -4,7 +4,7 @@ A dark-mode, aesthetic DJ party website where the music actually plays — every
 
 ## Features
 
-- 8-track party playlist (deep house, tech house, disco, techno, tropical, UK garage, electro, progressive), each with its own BPM, key, bassline and hook
+- 8-track Indian party playlist (Bollywood house, bhangra EDM, desi bass, Carnatic fusion, garba fusion, Goa trance, Tollywood EDM, Sufi house), with raga-inspired scales and dhol-style extra drum hits, each with its own BPM, key, bassline and hook
 - Live drum machine: kick, claps, hats, rolling bassline and synth hook, scheduled sample-accurately
 - Spinning vinyl, real-time frequency visualiser, and a 16-step party light sequencer
 - DJ controls: play/pause, next/prev, shuffle, volume, tempo (90–150 BPM), low-pass filter sweep, energy control, and a **Drop** button
