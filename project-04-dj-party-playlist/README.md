@@ -1,26 +1,22 @@
-# Project 4 — NEON DECK: DJ Party Playlist Website
+# Project 4 — NEON DECK: India Party Playlist Website
 
-A dark-mode, aesthetic DJ party website where the music actually plays — every track is generated live in the browser with the **Web Audio API**, so there are no audio files, no downloads and no copyrighted music.
+A dark-mode, aesthetic DJ party website playing **real songs by India's top artists** across five languages — Hindi, Bengali, Punjabi, Tamil and Telugu — streamed through official YouTube embeds (YouTube IFrame API), so playback is legal and always up to date.
+
+## Playlist (15 tracks)
+
+- **Hindi:** Kala Chashma (Badshah, Neha Kakkar), Kesariya (Arijit Singh), Tum Hi Ho (Arijit Singh)
+- **Bengali:** Tumpa (Roddur Roy), Dhak Baja Kashor Baja (Shreya Ghoshal), Bojhena Shey Bojhena (Arijit Singh)
+- **Punjabi:** Born To Shine (Diljit Dosanjh), Brown Munde (AP Dhillon), G.O.A.T. (Diljit Dosanjh)
+- **Tamil:** Vaathi Coming (Anirudh), Rowdy Baby (Dhanush, Dhee), Aaluma Doluma (Anirudh, Badshah)
+- **Telugu:** Naatu Naatu (MM Keeravaani), Butta Bomma (Armaan Malik), Srivalli (Sid Sriram)
 
 ## Features
 
-- 8-track Indian party playlist (Bollywood house, bhangra EDM, desi bass, Carnatic fusion, garba fusion, Goa trance, Tollywood EDM, Sufi house), with raga-inspired scales and dhol-style extra drum hits, each with its own BPM, key, bassline and hook
-- Live drum machine: kick, claps, hats, rolling bassline and synth hook, scheduled sample-accurately
-- Spinning vinyl, real-time frequency visualiser, and a 16-step party light sequencer
-- DJ controls: play/pause, next/prev, shuffle, volume, tempo (90–150 BPM), low-pass filter sweep, energy control, and a **Drop** button
-- Dark neon UI: glassy panels, gradient artwork cards, fully responsive
+- Language filter tabs, thumbnail track cards, now-playing deck
+- Play/pause, next/prev, shuffle, autoplay-next toggle
+- Dark neon UI, fully responsive for mobile Safari/Chrome
+- All songs stream from official YouTube uploads; rights belong to their labels/artists
 
 ## Run it
 
-Open `index.html` in any modern browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
-Headphones recommended. 🎧
-
-## Tech
-
-Vanilla HTML/CSS/JavaScript, Web Audio API (oscillators, noise buffers, biquad filters, analyser node), Canvas visualiser. No frameworks, no build step.
+Open `index.html` in any browser, or publish with GitHub Pages for a shareable mobile link.

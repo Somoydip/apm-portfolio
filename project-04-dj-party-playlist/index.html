@@ -1,187 +1,103 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEON DECK — DJ Party Playlist</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEON DECK — India Party Playlist</title>
 <style>
-  :root{--bg:#070510;--panel:#120e24;--panel2:#1a1433;--line:#2b2154;--txt:#f4f1ff;--mut:#a79fd1;--pink:#ff2e88;--cyan:#22d3ee;--violet:#8b5cf6;--lime:#a3e635}
-  *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 15% -10%,#3b0764 0,transparent 60%),radial-gradient(900px 500px at 90% 0,#082f49 0,transparent 55%),var(--bg);color:var(--txt);min-height:100vh}
-  header{display:flex;justify-content:space-between;align-items:center;padding:22px 28px}
-  .logo{font-weight:900;letter-spacing:.18em;font-size:22px}.logo span{color:var(--pink)}
-  .tag{color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 40px}
-  .hero{text-align:center;padding:18px 0 8px}
-  h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:6px 0;font-weight:950;letter-spacing:-.02em}
-  h1 .grad{background:linear-gradient(90deg,var(--pink),var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{color:var(--mut);max-width:640px;margin:10px auto 0;line-height:1.6}
-  .deck{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:24px;padding:22px;margin-top:26px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-  .now{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-  .vinyl{width:118px;height:118px;border-radius:50%;flex:0 0 auto;background:repeating-radial-gradient(circle,#0b0918 0 3px,#17122e 3px 5px);border:2px solid #352a6b;position:relative;box-shadow:0 0 0 8px rgba(139,92,246,.08),0 18px 40px rgba(0,0,0,.6)}
-  .vinyl:after{content:"";position:absolute;inset:38px;border-radius:50%;background:conic-gradient(from 40deg,var(--pink),var(--violet),var(--cyan),var(--pink))}
-  .vinyl.spin{animation:spin 1.8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-  .now h2{margin:0;font-size:30px}.now p{margin:5px 0;color:var(--mut)}
-  .badge{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--cyan);margin-right:6px}
-  canvas{width:100%;height:110px;display:block;margin-top:18px;background:#0a0720;border:1px solid var(--line);border-radius:16px}
-  .controls{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:18px;flex-wrap:wrap}
-  button{cursor:pointer;border:1px solid var(--line);background:#1d1740;color:var(--txt);border-radius:999px;padding:12px 18px;font-weight:700}
-  button:hover{border-color:var(--violet)} .play{background:linear-gradient(90deg,var(--pink),var(--violet));border:none;padding:15px 34px;font-size:16px;box-shadow:0 12px 32px rgba(255,46,136,.35)}
-  .sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:20px}
-  .ctl{background:#0d0a20;border:1px solid var(--line);border-radius:16px;padding:14px}
-  .ctl label{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-  input[type=range]{width:100%;accent-color:var(--pink)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:22px}
-  .card{background:linear-gradient(160deg,#1b1440,#0e0a24);border:1px solid var(--line);border-radius:20px;padding:18px;cursor:pointer;transition:.2s}
-  .card:hover{transform:translateY(-3px);border-color:var(--pink)}
-  .card.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 18px 40px rgba(34,211,238,.15)}
-  .art{height:120px;border-radius:14px;margin-bottom:14px;position:relative;overflow:hidden}
-  .art:after{content:"▶";position:absolute;right:12px;bottom:10px;width:38px;height:38px;display:grid;place-items:center;background:rgba(0,0,0,.45);border-radius:50%;font-size:14px}
-  .card h3{margin:0 0 5px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:13px;line-height:1.5}
-  .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  footer{text-align:center;color:var(--mut);padding:26px;font-size:13px}
-  .lights{display:flex;gap:8px;justify-content:center;margin-top:14px}
-  .dot{width:10px;height:10px;border-radius:50%;background:#2b2154;transition:.12s}
-  .dot.on{background:var(--pink);box-shadow:0 0 18px var(--pink)}
-</style>
-</head>
-<body>
-<header><div class="logo">NEON<span>DECK</span></div><div class="tag">DJ Party Playlist · Live in your browser</div></header>
+:root{--bg:#070510;--panel:#140f2b;--line:#2b2154;--txt:#f5f2ff;--mut:#aaa1d6;--pink:#ff2e88;--cyan:#22d3ee;--vio:#8b5cf6}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--txt);background:radial-gradient(900px 480px at 12% -10%,#4c1d95 0,transparent 60%),radial-gradient(800px 420px at 95% 0,#164e63 0,transparent 55%),var(--bg);min-height:100vh}
+header{display:flex;justify-content:space-between;padding:20px 26px;align-items:center}.logo{font-weight:950;letter-spacing:.16em;font-size:22px}.logo span{color:var(--pink)}.tag{color:var(--mut);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.wrap{max-width:1150px;margin:auto;padding:0 18px 44px}.hero{text-align:center;padding:14px 0}
+h1{font-size:clamp(36px,7vw,72px);line-height:.98;margin:8px 0;font-weight:950}h1 .g{background:linear-gradient(90deg,#ff9933,#fff,#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);line-height:1.6;max-width:680px;margin:auto}
+.deck{background:linear-gradient(180deg,#1b1440,#100b26);border:1px solid var(--line);border-radius:24px;padding:18px;margin-top:22px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.player{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.now{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.now h2{margin:0;font-size:26px}.now p{margin:4px 0;color:var(--mut)}
+.badge{display:inline-block;border:1px solid var(--line);color:var(--cyan);border-radius:999px;padding:4px 10px;font-size:12px;margin-right:6px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+button{cursor:pointer;border:1px solid var(--line);background:#1d1740;color:var(--txt);border-radius:999px;padding:11px 18px;font-weight:750}
+button:hover,button.on{border-color:var(--pink);background:#2a1450}
+.play{background:linear-gradient(90deg,var(--pink),var(--vio));border:none;padding:13px 30px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.card{background:#130e2c;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s}
+.card:hover{transform:translateY(-3px);border-color:var(--pink)}.card.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.card div{padding:13px}.card h3{margin:0 0 4px;font-size:16px}.card p{margin:0;color:var(--mut);font-size:13px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:24px;line-height:1.6}
+@media(max-width:560px){header{padding:16px}.tag{display:none}.now h2{font-size:21px}}
+</style></head><body>
+<header><div class="logo">NEON<span>DECK</span></div><div class="tag">Hindi · Bengali · Punjabi · Tamil · Telugu</div></header>
 <div class="wrap">
-  <section class="hero">
-    <div class="tag">No downloads · No ads · Pure party</div>
-    <h1>Turn any room into<br><span class="grad">the dance floor.</span></h1>
-    <p class="sub">A DJ deck that generates live Indian party tracks in your browser — Bollywood, bhangra, garba, Goa trance and Sufi house with the Web Audio API — pick a vibe, ride the crossfader, twist the filter, and keep the party moving.</p>
-    <div class="lights" id="lights"></div>
-  </section>
+<section class="hero"><div class="tag">India's biggest party tracks</div>
+<h1>One deck.<br><span class="g">Five languages. Full party.</span></h1>
+<p class="sub">Real songs by India's top artists — Arijit Singh, Diljit Dosanjh, AP Dhillon, Anirudh, Badshah, Shreya Ghoshal and more — streamed through official YouTube videos. Tap a track and dance.</p></section>
 
-  <section class="deck">
-    <div class="now">
-      <div class="vinyl" id="vinyl"></div>
-      <div>
-        <span class="badge" id="genre">Bollywood House</span><span class="badge" id="bpm">126 BPM</span><span class="badge" id="key">D major</span>
-        <h2 id="title">Bollywood Bounce</h2>
-        <p id="desc">Big Bollywood-style hook over a house groove — shaadi dance floor energy.</p>
-      </div>
-    </div>
-    <canvas id="viz" width="1100" height="220"></canvas>
-    <div class="controls">
-      <button id="prev">⏮ Prev</button>
-      <button class="play" id="play">▶ Play</button>
-      <button id="next">Next ⏭</button>
-      <button id="shuffle">🔀 Shuffle</button>
-      <button id="drop">💥 Drop</button>
-    </div>
-    <div class="sliders">
-      <div class="ctl"><label><span>Volume</span><span id="volVal">80%</span></label><input id="volume" type="range" min="0" max="100" value="80"></div>
-      <div class="ctl"><label><span>Tempo</span><span id="tempoVal">126 BPM</span></label><input id="tempo" type="range" min="90" max="150" value="126"></div>
-      <div class="ctl"><label><span>Filter</span><span id="filterVal">Open</span></label><input id="filter" type="range" min="200" max="12000" value="12000"></div>
-      <div class="ctl"><label><span>Energy</span><span id="energyVal">70%</span></label><input id="energy" type="range" min="0" max="100" value="70"></div>
-    </div>
-  </section>
+<section class="deck">
+<div class="player"><div id="player"></div></div>
+<div class="now"><div><span class="badge" id="lang">Hindi</span><span class="badge" id="artist">Badshah · Neha Kakkar</span>
+<h2 id="title">Kala Chashma</h2><p id="desc">The Bollywood party anthem that never leaves the dance floor.</p></div></div>
+<div class="controls">
+<button id="prev">⏮ Prev</button><button class="play" id="playBtn">▶ Play</button><button id="next">Next ⏭</button>
+<button id="shuffle">🔀 Shuffle</button><button id="autoplay" class="on">Autoplay next: On</button>
+</div></section>
 
-  <h2 style="margin:30px 4px 0">Party playlist</h2>
-  <div class="grid" id="grid"></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
 </div>
-<footer>Built with the Web Audio API — every track is generated live, no audio files. Headphones recommended 🎧</footer>
-
+<footer>Songs stream from official YouTube uploads; all rights belong to their respective labels and artists.<br>NEON DECK is a personal party playlist project. 🎧</footer>
+<script src="https://www.youtube.com/iframe_api"></script>
 <script>
 const TRACKS=[
- {title:"Bollywood Bounce",genre:"Bollywood House",bpm:126,key:"D major",root:73.42,scale:[0,2,4,7,9,12],desc:"Big Bollywood-style hook over a house groove — shaadi dance floor energy.",hue:330},
- {title:"Punjabi Dhol Drop",genre:"Bhangra EDM",bpm:132,key:"E major",root:82.41,scale:[0,2,4,7,9,12],desc:"Dhol-driven bhangra rhythm meets festival EDM.",hue:25},
- {title:"Desi Bassline",genre:"Desi Bass",bpm:128,key:"A minor",root:55,scale:[0,3,5,7,10,12],desc:"Mumbai club bassline with a desi synth riff.",hue:265},
- {title:"Monsoon Raga",genre:"Carnatic Fusion",bpm:118,key:"Raga Bhairavi",root:65.41,scale:[0,1,4,5,7,8,11,12],desc:"Raga-inspired melody floating over deep house chords.",hue:190},
- {title:"Garba Groove",genre:"Garba Fusion",bpm:124,key:"G major",root:98,scale:[0,2,4,7,9,12],desc:"Navratri garba claps and dandiya rhythm, remixed.",hue:45},
- {title:"Goa Sunrise",genre:"Goa Trance",bpm:138,key:"F# minor",root:92.5,scale:[0,3,5,7,10,12],desc:"Goa beach-party trance for the sunrise set.",hue:150},
- {title:"Tollywood Thunder",genre:"Tollywood EDM",bpm:130,key:"C major",root:65.41,scale:[0,2,4,7,9,12],desc:"Hyderabad mass-beat energy with festival drops.",hue:0},
- {title:"Sufi Soul Session",genre:"Sufi House",bpm:116,key:"Raga Yaman",root:87.31,scale:[0,2,4,6,7,9,11,12],desc:"Soulful Sufi-inspired melody over a warm house groove.",hue:280},
+ {lang:"Hindi",title:"Kala Chashma",artist:"Badshah · Neha Kakkar · Amar Arshi",id:"k4yXQkG2s1E",desc:"The Bollywood party anthem that never leaves the dance floor."},
+ {lang:"Hindi",title:"Kesariya",artist:"Arijit Singh · Pritam",id:"BddP6PYo2gs",desc:"Arijit's love anthem from Brahmastra."},
+ {lang:"Hindi",title:"Tum Hi Ho",artist:"Arijit Singh · Mithoon",id:"IJq0yyWug1k",desc:"The Aashiqui 2 classic that made Arijit a household name."},
+ {lang:"Bengali",title:"Tumpa",artist:"Roddur Roy",id:"oh-btKnbTpY",desc:"Kolkata's viral dance-floor obsession."},
+ {lang:"Bengali",title:"Dhak Baja Kashor Baja",artist:"Shreya Ghoshal",id:"id5_3dKvEBg",desc:"Durga Puja energy — dhak, kashor and pure celebration."},
+ {lang:"Bengali",title:"Bojhena Shey Bojhena",artist:"Arijit Singh",id:"8KSiDa-ZkuA",desc:"The Bengali romantic classic from SVF Music."},
+ {lang:"Punjabi",title:"Born To Shine",artist:"Diljit Dosanjh",id:"dCmp56tSSmA",desc:"Diljit's most-viewed song — G.O.A.T. era swagger."},
+ {lang:"Punjabi",title:"Brown Munde",artist:"AP Dhillon · Gurinder Gill · Shinda Kahlon",id:"VNs_cCtdbPc",desc:"The global Punjabi anthem."},
+ {lang:"Punjabi",title:"G.O.A.T.",artist:"Diljit Dosanjh",id:"cl0a3i2wFcc",desc:"Diljit's title-track victory lap."},
+ {lang:"Tamil",title:"Vaathi Coming",artist:"Anirudh Ravichander · Vijay",id:"fRD_3vJagxk",desc:"Thalapathy's kuthu party anthem from Master."},
+ {lang:"Tamil",title:"Rowdy Baby",artist:"Dhanush · Dhee · Yuvan Shankar Raja",id:"x6Q7c9RyMzk",desc:"The first South Indian song to cross a billion views."},
+ {lang:"Tamil",title:"Aaluma Doluma",artist:"Anirudh Ravichander · Badshah",id:"2ogKpj5QuSY",desc:"Ajith's folk-EDM festival banger from Vedalam."},
+ {lang:"Telugu",title:"Naatu Naatu",artist:"Rahul Sipligunj · Kaala Bhairava · MM Keeravaani",id:"OsU0CGZoV8E",desc:"The Oscar-winning RRR dance phenomenon."},
+ {lang:"Telugu",title:"Butta Bomma",artist:"Armaan Malik · Thaman S · Allu Arjun",id:"2mDCVzruYzQ",desc:"Allu Arjun's viral chartbuster."},
+ {lang:"Telugu",title:"Srivalli",artist:"Sid Sriram · Devi Sri Prasad",id:"5IEbR79kBPY",desc:"Pushpa's pan-India romantic phenomenon."},
 ];
-let ctx,master,filterNode,analyser,playing=false,step=0,nextTime=0,timer=null,current=0,dropBoost=1;
+let player,current=0,filter="All",autoNext=true,ready=false;
 const $=id=>document.getElementById(id);
-const grid=$('grid');
-TRACKS.forEach((t,i)=>{
-  const c=document.createElement('div');c.className='card'+(i===0?' active':'');
-  c.innerHTML=`<div class="art" style="background:linear-gradient(135deg,hsl(${t.hue} 90% 55%),hsl(${(t.hue+70)%360} 90% 45%))"></div><h3>${t.title}</h3><p>${t.desc}</p><div class="meta"><span class="badge">${t.genre}</span><span class="badge">${t.bpm} BPM</span><span class="badge">${t.key}</span></div>`;
-  c.onclick=()=>{select(i); if(!playing) toggle();};
-  grid.appendChild(c);
-});
-for(let i=0;i<16;i++){const d=document.createElement('div');d.className='dot';$('lights').appendChild(d);}
-function select(i){
-  current=(i+TRACKS.length)%TRACKS.length; const t=TRACKS[current];
-  $('title').textContent=t.title;$('desc').textContent=t.desc;$('genre').textContent=t.genre;
-  $('bpm').textContent=t.bpm+' BPM';$('key').textContent=t.key;
-  $('tempo').value=t.bpm;$('tempoVal').textContent=t.bpm+' BPM';
-  document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('active',j===current));
+const langs=["All","Hindi","Bengali","Punjabi","Tamil","Telugu"];
+langs.forEach(l=>{const b=document.createElement('button');b.textContent=l;if(l==="All")b.className="on";
+ b.onclick=()=>{filter=l;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));render();};
+ $('tabs').appendChild(b);});
+function render(){
+ const g=$('grid');g.innerHTML="";
+ TRACKS.forEach((t,i)=>{
+  if(filter!=="All"&&t.lang!==filter)return;
+  const c=document.createElement('div');c.className="card"+(i===current?" active":"");
+  c.innerHTML=`<img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt=""><div><span class="badge">${t.lang}</span><h3>${t.title}</h3><p>${t.artist}</p></div>`;
+  c.onclick=()=>playTrack(i);g.appendChild(c);
+ });
 }
-function initAudio(){
-  if(ctx) return;
-  ctx=new (window.AudioContext||window.webkitAudioContext)();
-  filterNode=ctx.createBiquadFilter();filterNode.type='lowpass';filterNode.frequency.value=12000;
-  master=ctx.createGain();master.gain.value=.8;
-  analyser=ctx.createAnalyser();analyser.fftSize=256;
-  filterNode.connect(master);master.connect(analyser);analyser.connect(ctx.destination);
-  drawViz();
+function show(i){const t=TRACKS[i];$('lang').textContent=t.lang;$('artist').textContent=t.artist;$('title').textContent=t.title;$('desc').textContent=t.desc;render();}
+function playTrack(i){current=(i+TRACKS.length)%TRACKS.length;show(current);
+ if(ready&&player&&player.loadVideoById)player.loadVideoById(TRACKS[current].id);
+ window.scrollTo({top:0,behavior:"smooth"});}
+function onYouTubeIframeAPIReady(){
+ player=new YT.Player('player',{videoId:TRACKS[0].id,playerVars:{playsinline:1,rel:0},
+  events:{onReady:()=>{ready=true;},
+   onStateChange:e=>{
+     $('playBtn').textContent=e.data===YT.PlayerState.PLAYING?"⏸ Pause":"▶ Play";
+     if(e.data===YT.PlayerState.ENDED&&autoNext)playTrack(current+1);
+   }}});
 }
-function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);g.gain.setValueAtTime(.9*dropBoost,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g);g.connect(filterNode);o.start(t);o.stop(t+.26);}
-function hat(t,open){const len=open?.18:.05,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length);const s=ctx.createBufferSource();s.buffer=buf;const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=ctx.createGain();g.gain.value=open?.18:.12;s.connect(f);f.connect(g);g.connect(filterNode);s.start(t);}
-function clap(t){for(let k=0;k<3;k++)hat(t+k*.012,false);}
-function note(t,freq,dur,type='sawtooth',vol=.16){
-  const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
-  o.type=type;o.frequency.value=freq;f.type='lowpass';f.frequency.value=900+($('energy').value*18);
-  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-  o.connect(f);f.connect(g);g.connect(filterNode);o.start(t);o.stop(t+dur+.02);
-}
-function schedule(){
-  const bpm=+$('tempo').value, spb=60/bpm/4, energy=+$('energy').value/100, t=TRACKS[current];
-  while(nextTime<ctx.currentTime+.12){
-    const s=step%16, bar=Math.floor(step/16)%4, time=nextTime;
-    if(s%4===0)kick(time);
-    if(s===4||s===12)clap(time);
-    if([0,3,6,8,11,14].includes(s)&&energy>.55)kick(time+0.001); // dhol-style extra hits
-    if(s%2===0)hat(time,s===14);
-    if(energy>.35&&s%4===2)hat(time,false);
-    const bassPattern=[0,0,7,0,10,0,7,3];
-    if(s%2===0){const semi=bassPattern[(s/2+bar)%8];note(time,t.root*Math.pow(2,semi/12),spb*1.8,'sawtooth',.20);}
-    if(energy>.45&&[0,3,6,10,12].includes(s)){
-      const semi=t.scale[(s+bar*2)%t.scale.length]+12;
-      note(time,t.root*4*Math.pow(2,semi/12),spb*2.2,'square',.055);
-    }
-    if(bar===3&&s>=12&&energy>.6)hat(time,true);
-    const delay=Math.max(0,(time-ctx.currentTime)*1000);
-    setTimeout(()=>{document.querySelectorAll('.dot').forEach((d,j)=>d.classList.toggle('on',j===s));},delay);
-    step++;nextTime+=spb;
-  }
-}
-function toggle(){
-  initAudio();ctx.resume();playing=!playing;
-  $('play').textContent=playing?'⏸ Pause':'▶ Play';
-  $('vinyl').classList.toggle('spin',playing);
-  if(playing){step=0;nextTime=ctx.currentTime+.06;timer=setInterval(schedule,25);schedule();}
-  else{clearInterval(timer);document.querySelectorAll('.dot').forEach(d=>d.classList.remove('on'));}
-}
-function drawViz(){
-  const c=$('viz'),g=c.getContext('2d'),data=new Uint8Array(analyser.frequencyBinCount);
-  (function frame(){
-    requestAnimationFrame(frame);analyser.getByteFrequencyData(data);
-    g.clearRect(0,0,c.width,c.height);
-    const bars=56,w=c.width/bars;
-    for(let i=0;i<bars;i++){
-      const v=data[Math.floor(i/bars*data.length*.72)]/255,h=Math.max(4,v*c.height);
-      const grad=g.createLinearGradient(0,c.height,0,c.height-h);
-      grad.addColorStop(0,'#ff2e88');grad.addColorStop(.6,'#8b5cf6');grad.addColorStop(1,'#22d3ee');
-      g.fillStyle=grad;g.beginPath();g.roundRect(i*w+2,c.height-h,w-4,h,5);g.fill();
-    }
-  })();
-}
-$('play').onclick=toggle;
-$('next').onclick=()=>select(current+1);
-$('prev').onclick=()=>select(current-1);
-$('shuffle').onclick=()=>select(Math.floor(Math.random()*TRACKS.length));
-$('drop').onclick=()=>{dropBoost=1.7;$('drop').textContent='💥 DROPPING…';setTimeout(()=>{dropBoost=1;$('drop').textContent='💥 Drop';},4000);};
-$('volume').oninput=e=>{$('volVal').textContent=e.target.value+'%';if(master)master.gain.value=e.target.value/100;};
-$('tempo').oninput=e=>{$('tempoVal').textContent=e.target.value+' BPM';$('bpm').textContent=e.target.value+' BPM';};
-$('filter').oninput=e=>{const v=+e.target.value;$('filterVal').textContent=v>9000?'Open':v>2500?'Warm':'Underwater';if(filterNode)filterNode.frequency.value=v;};
-$('energy').oninput=e=>{$('energyVal').textContent=e.target.value+'%';};
-select(0);
-</script>
-</body>
-</html>
+$('playBtn').onclick=()=>{if(!ready)return;
+ const s=player.getPlayerState();
+ if(s===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo();};
+$('next').onclick=()=>playTrack(current+1);
+$('prev').onclick=()=>playTrack(current-1);
+$('shuffle').onclick=()=>playTrack(Math.floor(Math.random()*TRACKS.length));
+$('autoplay').onclick=e=>{autoNext=!autoNext;e.target.textContent="Autoplay next: "+(autoNext?"On":"Off");e.target.classList.toggle('on',autoNext);};
+show(0);
+</script></body></html>
