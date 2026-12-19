@@ -11,8 +11,6 @@
   --txt:#f4f4f0; --mut:#9a9a92; --acc:#c6ff00; --acc2:#ff2e88; --onacc:#0a0f00;
   --radius:14px;
 }
-body[data-theme="christmas"]{--acc:#37e05a;--acc2:#ff3b30;--bg:#04120a;--panel:#081c10;--panel2:#0c2616;--line:#1d4630;--onacc:#02140a}
-body[data-theme="shaadi"]{--acc:#ff4fa3;--acc2:#ffb300;--bg:#160510;--panel:#20081a;--panel2:#2b0c22;--line:#4d1c3d;--onacc:#1c0212}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font-family:"Archivo","Helvetica Neue",system-ui,-apple-system,sans-serif;min-height:100vh;transition:background .4s}
@@ -59,24 +57,12 @@ h2{font-size:clamp(28px,5vw,44px);margin:10px 0 8px;font-weight:900;text-transfo
 .marquee div{display:inline-block;animation:scroll 26s linear infinite;font-weight:900;letter-spacing:.18em;font-size:13px;color:var(--mut);text-transform:uppercase}
 .marquee b{color:var(--acc)}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
-.preset{border:2px solid var(--line);border-radius:var(--radius);padding:24px;cursor:pointer;background:var(--panel);transition:.15s;text-align:left;color:var(--txt);width:100%}
-.preset:hover{transform:translateY(-3px)}
-.preset h3{margin:6px 0 6px;font-size:26px;font-weight:900;text-transform:uppercase}
-.preset p{margin:0;color:var(--mut);line-height:1.5;font-size:14px}
-.preset.xmas:hover{border-color:#37e05a}.preset.xmas .kicker{color:#37e05a}
-.preset.shaadi:hover{border-color:#ff4fa3}.preset.shaadi .kicker{color:#ff4fa3}
 .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px}
 .stats div b{font-size:30px;font-weight:900;display:block;color:var(--acc)}
 .stats div span{color:var(--mut);font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .note{margin-top:26px;border:2px dashed var(--line);border-radius:var(--radius);padding:16px 20px;color:var(--mut);font-size:14px;line-height:1.6}
 .note b{color:var(--txt)}
 
-/* snow */
-#snow{position:fixed;inset:0;pointer-events:none;z-index:5;display:none;overflow:hidden}
-body[data-theme="christmas"] #snow{display:block}
-.flake{position:absolute;top:-10px;color:#fff;opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) translateX(40px)}}
 
 /* ---------- wizard ---------- */
 .progress{display:flex;gap:6px;margin:26px 0 6px}
@@ -91,8 +77,6 @@ body[data-theme="christmas"] #snow{display:block}
 .opt h3{margin:0 0 4px;font-size:21px;font-weight:900;text-transform:uppercase}
 .opt p{margin:0;color:var(--mut);font-size:13px;line-height:1.45}
 .opt .tick{float:right;color:var(--acc);font-weight:900;opacity:0;font-size:18px}
-.opt.soon{opacity:.45;cursor:not-allowed}
-.soon-tag{display:inline-block;background:var(--acc2);color:#fff;font-size:10px;font-weight:900;letter-spacing:.12em;padding:3px 8px;border-radius:99px;text-transform:uppercase;margin-top:8px}
 .chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
 .chip{background:var(--panel);border:2px solid var(--line);color:var(--txt);border-radius:999px;padding:10px 18px;font-weight:800;font-size:14px;transition:.13s}
 .chip:hover{border-color:var(--mut)}
@@ -153,6 +137,28 @@ input[type=text]:focus,input[type=search]:focus{border-color:var(--acc)}
 .pcontrols{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .pcontrols .btn{padding:13px 22px}
 
+
+/* ---------- ambient glow (light reflects the video) ---------- */
+#view-player{--amb1:#c6ff00;--amb2:#ff2e88;--amb-speed:1.6s;--amb-op:.55}
+.amb{position:absolute;inset:-40px;z-index:0;overflow:hidden;pointer-events:none;background:#000}
+.amb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(60px) saturate(2.2) brightness(.75);opacity:0;transition:opacity 1.6s ease;transform:scale(1.15)}
+.amb img.on{opacity:var(--amb-op)}
+.amb-glow{position:absolute;inset:0;mix-blend-mode:screen;opacity:.8;
+  background:radial-gradient(60% 55% at 18% 30%,color-mix(in srgb,var(--amb1) 55%,transparent),transparent 70%),
+             radial-gradient(55% 60% at 84% 72%,color-mix(in srgb,var(--amb2) 50%,transparent),transparent 70%);
+  transition:opacity 1s ease;animation:ambPulse var(--amb-speed) ease-in-out infinite alternate}
+@keyframes ambPulse{from{opacity:.45;transform:scale(1)}to{opacity:.95;transform:scale(1.06)}}
+.amb-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.12) 45%,rgba(0,0,0,.55))}
+#view-player.paused-amb .amb img.on{opacity:.18}
+#view-player.paused-amb .amb-glow{animation-play-state:paused;opacity:.25}
+.stage{z-index:1}
+.pbar{position:relative;z-index:2;background:color-mix(in srgb,var(--panel) 72%,transparent);backdrop-filter:blur(14px);
+  box-shadow:0 -18px 60px color-mix(in srgb,var(--amb1) 35%,transparent);transition:box-shadow 1.2s ease}
+#nowThumb{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid color-mix(in srgb,var(--amb1) 70%,transparent);
+  box-shadow:0 0 34px color-mix(in srgb,var(--amb1) 55%,transparent);flex:none;transition:border-color 1.2s,box-shadow 1.2s}
+@media(max-width:600px){#nowThumb{width:64px}}
+@media(prefers-reduced-motion:reduce){.amb-glow{animation:none}}
+
 /* ---------- modal / toast ---------- */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:18px}
 .modal.on{display:flex}
@@ -180,8 +186,7 @@ input[type=text]:focus,input[type=search]:focus{border-color:var(--acc)}
 footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:var(--mut);font-size:13px;line-height:1.7;max-width:1060px;margin:0 auto}
 </style>
 </head>
-<body data-theme="default">
-<div id="snow" aria-hidden="true"></div>
+<body>
 
 <header>
   <div class="logo" id="logoBtn">NEON<span>DECK</span></div>
@@ -205,7 +210,7 @@ footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:
       <button class="btn ghost" id="surpriseBtn">Surprise me</button>
     </div>
     <div class="stats">
-      <div><b id="statTracks">15</b><span>Songs</span></div>
+      <div><b id="statTracks">260</b><span>Songs</span></div>
       <div><b>5</b><span>Languages</span></div>
       <div><b>2</b><span>Decks</span></div>
       <div><b>0</b><span>Dead air</span></div>
@@ -214,20 +219,6 @@ footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:
 
   <div class="marquee" aria-hidden="true"><div id="marqueeInner"></div></div>
 
-  <h2 style="margin-top:36px">Party presets</h2>
-  <p class="sub">One tap, whole room sorted. Presets re-skin the deck and pre-load the right energy.</p>
-  <div class="presets">
-    <button class="preset xmas" id="presetXmas">
-      <div class="kicker">25 December</div>
-      <h3>🎄 Christmas Party</h3>
-      <p>Green, red and falling snow. High-energy Hindi + Punjabi hooks for the office party / house party dance floor.</p>
-    </button>
-    <button class="preset shaadi" id="presetShaadi">
-      <div class="kicker">Wedding season</div>
-      <h3>💃 Shaadi Mode</h3>
-      <p>Haldi, sangeet, baraat or reception — pick the function and the set matches the moment, pink lights included.</p>
-    </button>
-  </div>
 
   <div class="note"><b>No sign-in wall.</b> Unlike hosted party apps, NEON DECK keeps everything on this device — your saved sets, song requests and hook tuning live in your browser's local storage, not on a server. Songs stream from official YouTube uploads; all rights belong to their labels and artists.</div>
 </section>
@@ -383,6 +374,7 @@ footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:
 
 <!-- ================= PLAYER ================= -->
 <section id="view-player" aria-label="Party player">
+  <div class="amb" aria-hidden="true"><img id="ambImgA" alt=""><img id="ambImgB" alt=""><div class="amb-glow"></div><div class="amb-shade"></div></div>
   <div class="stage">
     <div class="deck live" id="deckWrapA"><div class="decktag">Deck A</div><div id="deckA"></div></div>
     <div class="deck" id="deckWrapB"><div class="decktag">Deck B</div><div id="deckB"></div></div>
@@ -394,6 +386,7 @@ footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:
   </div>
   <div class="pbar">
     <div class="nowline">
+      <img id="nowThumb" alt="Current track artwork">
       <div style="min-width:0">
         <span class="badge" id="pLang">Hindi</span><span class="badge" id="pStyle">Party</span><span class="badge" id="pPos">1 / 10</span>
         <h3 id="pTitle">—</h3><p id="pArtist">—</p>
@@ -435,43 +428,16 @@ footer{border-top:2px solid var(--line);padding:28px clamp(16px,4vw,40px);color:
   </div>
 </div>
 
-<!-- ================= SHAADI MODAL ================= -->
-<div class="modal" id="shaadiModal" role="dialog" aria-modal="true" aria-label="Pick the wedding function">
-  <div class="box">
-    <p class="kicker" style="color:#ff4fa3">Shaadi mode</p>
-    <h2 style="font-size:30px">Which function?</h2>
-    <div class="opts" id="shaadiOpts" style="grid-template-columns:1fr 1fr"></div>
-    <button class="btn ghost" id="shaadiCancel">← Back</button>
-  </div>
-</div>
-
 <div id="toast" role="status"></div>
 
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
 "use strict";
 /* ================= CATALOG =================
-   15 tracks. hook = [startSec, endSec] of the drop the deck plays.
+   260 tracks across 5 languages, 10-15+ per genre. hook = [startSec, endSec] of the drop the deck plays.
    Streams via official YouTube embeds — no audio files are bundled. */
-const CATALOG = [
- {id:"k4yXQkG2s1E",title:"Kala Chashma",artist:"Badshah · Neha Kakkar · Amar Arshi",lang:"Hindi",style:"Bollywood Party",energy:5,year:2016,hook:[45,75]},
- {id:"BddP6PYo2gs",title:"Kesariya",artist:"Arijit Singh · Pritam",lang:"Hindi",style:"Romantic",energy:2,year:2022,hook:[52,82]},
- {id:"IJq0yyWug1k",title:"Tum Hi Ho",artist:"Arijit Singh · Mithoon",lang:"Hindi",style:"Romantic",energy:1,year:2013,hook:[38,68]},
- {id:"oh-btKnbTpY",title:"Tumpa",artist:"Roddur Roy",lang:"Bengali",style:"Dance",energy:4,year:2020,hook:[30,60]},
- {id:"id5_3dKvEBg",title:"Dhak Baja Kashor Baja",artist:"Shreya Ghoshal",lang:"Bengali",style:"Festive Folk",energy:4,year:2019,hook:[40,70]},
- {id:"8KSiDa-ZkuA",title:"Bojhena Shey Bojhena",artist:"Arijit Singh",lang:"Bengali",style:"Romantic",energy:2,year:2012,hook:[45,75]},
- {id:"dCmp56tSSmA",title:"Born To Shine",artist:"Diljit Dosanjh",lang:"Punjabi",style:"Punjabi Pop",energy:5,year:2020,hook:[35,65]},
- {id:"VNs_cCtdbPc",title:"Brown Munde",artist:"AP Dhillon · Gurinder Gill · Shinda Kahlon",lang:"Punjabi",style:"Hip-Hop",energy:4,year:2020,hook:[42,72]},
- {id:"cl0a3i2wFcc",title:"G.O.A.T.",artist:"Diljit Dosanjh",lang:"Punjabi",style:"Punjabi Pop",energy:4,year:2020,hook:[50,80]},
- {id:"fRD_3vJagxk",title:"Vaathi Coming",artist:"Anirudh Ravichander · Vijay",lang:"Tamil",style:"Kuthu",energy:5,year:2021,hook:[48,78]},
- {id:"x6Q7c9RyMzk",title:"Rowdy Baby",artist:"Dhanush · Dhee · Yuvan Shankar Raja",lang:"Tamil",style:"Dance",energy:5,year:2018,hook:[55,85]},
- {id:"2ogKpj5QuSY",title:"Aaluma Doluma",artist:"Anirudh Ravichander · Badshah",lang:"Tamil",style:"Folk EDM",energy:5,year:2015,hook:[40,70]},
- {id:"OsU0CGZoV8E",title:"Naatu Naatu",artist:"Rahul Sipligunj · Kaala Bhairava · MM Keeravaani",lang:"Telugu",style:"Dance",energy:5,year:2022,hook:[60,90]},
- {id:"2mDCVzruYzQ",title:"Butta Bomma",artist:"Armaan Malik · Thaman S · Allu Arjun",lang:"Telugu",style:"Pop",energy:3,year:2020,hook:[45,75]},
- {id:"5IEbR79kBPY",title:"Srivalli",artist:"Sid Sriram · Devi Sri Prasad",lang:"Telugu",style:"Romantic",energy:2,year:2021,hook:[50,80]},
-];
+const CATALOG = [{"id":"_KhQT-LGb-4","title":"Aankh Marey","artist":"Neha Kakkar, Mika Singh, Kumar Sanu","lang":"Hindi","styles":["Dance","Party","Item","Retro"],"style":"Dance","energy":5,"year":2018,"hook":[28,88]},{"id":"8LZgzAZ2lpQ","title":"Abhi Toh Party Shuru Hui Hai","artist":"Badshah, Aastha Gill","lang":"Hindi","styles":["Party","Dance","Rap"],"style":"Party","energy":5,"year":2014,"hook":[38,98]},{"id":"jFGKJBPFdUA","title":"Apna Time Aayega","artist":"Ranveer Singh","lang":"Hindi","styles":["Rap","Party"],"style":"Rap","energy":5,"year":2019,"hook":[30,90]},{"id":"II2EO3Nw4m0","title":"Badtameez Dil","artist":"Benny Dayal, Shefali Alvares","lang":"Hindi","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2013,"hook":[50,110]},{"id":"0WtRNGubWGA","title":"Balam Pichkari","artist":"Vishal Dadlani, Shalmali Kholgade","lang":"Hindi","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2013,"hook":[45,105]},{"id":"yIIGQB6EMAM","title":"Bom Diggy Diggy","artist":"Zack Knight, Jasmin Walia","lang":"Hindi","styles":["Dance","Party","Rap"],"style":"Dance","energy":5,"year":2018,"hook":[45,105]},{"id":"x8F5dz8kv1w","title":"Chaar Botal Vodka","artist":"Yo Yo Honey Singh","lang":"Hindi","styles":["Party","Rap","Item"],"style":"Party","energy":5,"year":2014,"hook":[42,102]},{"id":"PQmrmVs10X8","title":"Chaiyya Chaiyya","artist":"Sukhwinder Singh, Sapna Awasthi","lang":"Hindi","styles":["Dance","Retro","Item","Party"],"style":"Dance","energy":5,"year":1998,"hook":[30,90]},{"id":"OulN7vTDq1I","title":"DJ Waley Babu","artist":"Badshah, Aastha Gill","lang":"Hindi","styles":["Party","Rap","Dance"],"style":"Party","energy":5,"year":2015,"hook":[12,72]},{"id":"wDIrpvH8MzE","title":"Desi Girl","artist":"Shankar Mahadevan, Sunidhi Chauhan, Vishal Dadlani","lang":"Hindi","styles":["Dance","Party","Item","Retro"],"style":"Dance","energy":5,"year":2008,"hook":[45,105]},{"id":"jCEdTq3j-0U","title":"Gallan Goodiyaan","artist":"Yashita Sharma, Manish Kumar Tipu, Farhan Akhtar, Shankar Mahadevan, Sukhwinder Singh","lang":"Hindi","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2015,"hook":[45,105]},{"id":"q_0uF80IZXM","title":"Garmi","artist":"Badshah, Neha Kakkar","lang":"Hindi","styles":["Dance","Party","Item"],"style":"Dance","energy":5,"year":2019,"hook":[32,92]},{"id":"DxCfhmYe-Cw","title":"High Rated Gabru","artist":"Guru Randhawa","lang":"Hindi","styles":["Party","Dance","Rap","Wedding"],"style":"Party","energy":5,"year":2018,"hook":[40,100]},{"id":"k4yXQkG2s1E","title":"Kala Chashma","artist":"Badshah, Neha Kakkar, Amar Arshi","lang":"Hindi","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2016,"hook":[45,75]},{"id":"NTHz9ephYTw","title":"Kar Gayi Chull","artist":"Badshah, Fazilpuria, Sukriti Kakar, Neha Kakkar","lang":"Hindi","styles":["Party","Dance","Rap"],"style":"Party","energy":5,"year":2016,"hook":[35,95]},{"id":"7tNPxY_ntEA","title":"Machayenge","artist":"Emiway Bantai","lang":"Hindi","styles":["Rap","Party"],"style":"Rap","energy":5,"year":2019,"hook":[35,95]},{"id":"Jn5hsfbhWx4","title":"Munni Badnaam Hui","artist":"Mamta Sharma, Aishwarya Nigam","lang":"Hindi","styles":["Item","Dance","Party","Wedding"],"style":"Item","energy":5,"year":2010,"hook":[50,110]},{"id":"Wd7H311MrWA","title":"Party All Night","artist":"Yo Yo Honey Singh","lang":"Hindi","styles":["Party","Rap","Dance"],"style":"Party","energy":5,"year":2013,"hook":[30,90]},{"id":"PfuL6eJNqZY","title":"Saturday Saturday","artist":"Indeep Bakshi, Akriti Kakkar, Badshah","lang":"Hindi","styles":["Party","Dance","Rap","Wedding"],"style":"Party","energy":5,"year":2014,"hook":[35,95]},{"id":"ZTmF2v59CtI","title":"Sheila Ki Jawani","artist":"Sunidhi Chauhan, Vishal Dadlani","lang":"Hindi","styles":["Item","Dance","Party"],"style":"Item","energy":5,"year":2010,"hook":[55,115]},{"id":"xmU0s2QtaEY","title":"Swag Se Swagat","artist":"Vishal Dadlani, Neha Bhasin","lang":"Hindi","styles":["Dance","Party","Rap"],"style":"Dance","energy":5,"year":2017,"hook":[50,110]},{"id":"RpuhD_xKadk","title":"Sweety Tera Drama","artist":"Dev Negi, Pawni Pandey, Shraddha Pandit","lang":"Hindi","styles":["Wedding","Dance","Party"],"style":"Wedding","energy":5,"year":2017,"hook":[55,115]},{"id":"IBvg3WeqP1U","title":"Bole Chudiyan","artist":"Amit Kumar, Sonu Nigam, Alka Yagnik, Udit Narayan, Kavita Krishnamurthy","lang":"Hindi","styles":["Wedding","Retro","Dance"],"style":"Wedding","energy":4,"year":2001,"hook":[75,135]},{"id":"_cPHiwPqbqo","title":"Coca Cola Tu","artist":"Tony Kakkar, Neha Kakkar","lang":"Hindi","styles":["Party","Dance","Item","Rap"],"style":"Party","energy":4,"year":2019,"hook":[40,100]},{"id":"JFcgOboQZ08","title":"Dilbar","artist":"Neha Kakkar, Dhvani Bhanushali, Ikka","lang":"Hindi","styles":["Item","Dance","Party"],"style":"Item","energy":4,"year":2018,"hook":[35,95]},{"id":"GUn3P5QyLRY","title":"Dum Maro Dum","artist":"Asha Bhosle","lang":"Hindi","styles":["Retro","Party","Item","Chill"],"style":"Retro","energy":4,"year":1971,"hook":[35,95]},{"id":"caoGNx1LF2Q","title":"Ghagra","artist":"Rekha Bhardwaj, Vishal Dadlani","lang":"Hindi","styles":["Dance","Wedding","Retro"],"style":"Dance","energy":4,"year":2013,"hook":[50,110]},{"id":"4dsFQFCvVGU","title":"Kajra Re","artist":"Alisha Chinai, Shankar Mahadevan, Javed Ali","lang":"Hindi","styles":["Item","Retro","Dance","Wedding"],"style":"Item","energy":4,"year":2005,"hook":[108,168]},{"id":"i0_m90T04uw","title":"Kamariya","artist":"Darshan Raval","lang":"Hindi","styles":["Dance","Party","Wedding","Item"],"style":"Dance","energy":4,"year":2018,"hook":[45,105]},{"id":"1BWdglekty0","title":"Maahi Ve","artist":"Sadhana Sargam, Sujata Bhattacharya, Udit Narayan, Sonu Nigam, Shankar Mahadevan","lang":"Hindi","styles":["Wedding","Dance","Retro","Party"],"style":"Wedding","energy":4,"year":2003,"hook":[30,90]},{"id":"1bK5dzwhu-I","title":"Mere Gully Mein","artist":"DIVINE, Naezy","lang":"Hindi","styles":["Rap","Party"],"style":"Rap","energy":4,"year":2015,"hook":[40,100]},{"id":"xONG-upaK14","title":"Piya Tu Ab To Aaja","artist":"Asha Bhosle, R.D. Burman","lang":"Hindi","styles":["Retro","Item","Dance","Party"],"style":"Retro","energy":4,"year":1971,"hook":[40,100]},{"id":"yDv0WSgXJVg","title":"Senorita","artist":"Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria del Mar Fernandez","lang":"Hindi","styles":["Dance","Party","Chill"],"style":"Dance","energy":4,"year":2011,"hook":[55,115]},{"id":"fdubeMFwuGs","title":"Ilahi","artist":"Arijit Singh","lang":"Hindi","styles":["Chill","Romantic"],"style":"Chill","energy":3,"year":2013,"hook":[45,105]},{"id":"-bNwqXvMuB8","title":"Mehndi Laga Ke Rakhna","artist":"Lata Mangeshkar, Udit Narayan","lang":"Hindi","styles":["Wedding","Retro","Dance"],"style":"Wedding","energy":3,"year":1995,"hook":[60,120]},{"id":"2mWaqsC3U7k","title":"Phir Se Ud Chala","artist":"Mohit Chauhan","lang":"Hindi","styles":["Chill","Romantic"],"style":"Chill","energy":3,"year":2011,"hook":[50,110]},{"id":"zHSfhD4FIe8","title":"Roop Tera Mastana","artist":"Kishore Kumar","lang":"Hindi","styles":["Retro","Romantic","Item"],"style":"Retro","energy":3,"year":1969,"hook":[30,90]},{"id":"AU-hut9lGQ4","title":"Ajeeb Dastan Hai Yeh","artist":"Lata Mangeshkar","lang":"Hindi","styles":["Retro","Chill","Romantic"],"style":"Retro","energy":2,"year":1960,"hook":[25,85]},{"id":"AEIVhBS6baE","title":"Gerua","artist":"Arijit Singh, Antara Mitra","lang":"Hindi","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2015,"hook":[45,105]},{"id":"cs1e0fRyI18","title":"Hawayein","artist":"Arijit Singh","lang":"Hindi","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2017,"hook":[55,115]},{"id":"fSS_R91Nimw","title":"Iktara","artist":"Kavita Seth, Amitabh Bhattacharya","lang":"Hindi","styles":["Chill","Romantic","Retro"],"style":"Chill","energy":2,"year":2009,"hook":[35,95]},{"id":"Z9S72lKj_Bw","title":"Janam Janam","artist":"Arijit Singh, Antara Mitra","lang":"Hindi","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2015,"hook":[50,110]},{"id":"jHNNMj5bNQw","title":"Kabira","artist":"Tochi Raina, Rekha Bhardwaj","lang":"Hindi","styles":["Chill","Romantic","Wedding"],"style":"Chill","energy":2,"year":2013,"hook":[30,90]},{"id":"BddP6PYo2gs","title":"Kesariya","artist":"Arijit Singh, Pritam","lang":"Hindi","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2022,"hook":[52,82]},{"id":"Ki41AKu0iHc","title":"Pehla Nasha","artist":"Udit Narayan, Sadhana Sargam","lang":"Hindi","styles":["Romantic","Chill","Retro","Wedding"],"style":"Romantic","energy":2,"year":1992,"hook":[30,90]},{"id":"zlt38OOqwDc","title":"Raabta","artist":"Arijit Singh","lang":"Hindi","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2012,"hook":[40,100]},{"id":"7mTDBsdfw88","title":"Safarnama","artist":"Lucky Ali","lang":"Hindi","styles":["Chill"],"style":"Chill","energy":2,"year":2015,"hook":[40,100]},{"id":"cNV5hLSa9H8","title":"Tujhe Dekha To","artist":"Kumar Sanu, Lata Mangeshkar","lang":"Hindi","styles":["Romantic","Retro","Wedding","Chill"],"style":"Romantic","energy":2,"year":1995,"hook":[45,105]},{"id":"mt9xg0mmt28","title":"Tum Se Hi","artist":"Mohit Chauhan","lang":"Hindi","styles":["Romantic","Chill","Retro"],"style":"Romantic","energy":2,"year":2007,"hook":[55,115]},{"id":"br6C4U3Dyfo","title":"Lag Ja Gale","artist":"Lata Mangeshkar","lang":"Hindi","styles":["Retro","Romantic","Chill"],"style":"Retro","energy":1,"year":1964,"hook":[20,80]},{"id":"IJq0yyWug1k","title":"Tum Hi Ho","artist":"Arijit Singh, Mithoon","lang":"Hindi","styles":["Romantic","Chill"],"style":"Romantic","energy":1,"year":2013,"hook":[38,68]},{"id":"cvECxUpn4Cg","title":"Bhojo Gourango","artist":"Jeet Gannguli","lang":"Bengali","styles":["Dance","Party","Wedding","Devotional"],"style":"Dance","energy":5,"year":2009,"hook":[35,95]},{"id":"j87D8QMNe5k","title":"Dhitang Dhitang","artist":"Armaan Malik","lang":"Bengali","styles":["Dance","Party","Wedding","Folk"],"style":"Dance","energy":5,"year":2016,"hook":[50,110]},{"id":"rbct3LnWyXY","title":"Kolkatar Rasogolla","artist":"Kavita Krishnamurthy, Stylebhai","lang":"Bengali","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2017,"hook":[55,115]},{"id":"K3xfnBCDBtA","title":"Lady Killer Romeo","artist":"Jeet Gannguli, Akriti Kakar","lang":"Bengali","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2011,"hook":[40,100]},{"id":"Se6HAC3bonE","title":"Le Paglu Dance","artist":"Jeet Gannguli","lang":"Bengali","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2010,"hook":[30,90]},{"id":"3JVvmxH9wsw","title":"Paglu Title Song","artist":"Mika Singh, Akriti Kakkar","lang":"Bengali","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2011,"hook":[30,90]},{"id":"QgHlVCbss4M","title":"Party Shoes","artist":"Shadaab Hashmi, Neha Kakkar","lang":"Bengali","styles":["Dance","Party","Wedding"],"style":"Dance","energy":5,"year":2014,"hook":[45,105]},{"id":"DsK8tAgQ5cs","title":"Bonomali Go Tumi","artist":"Shahid","lang":"Bengali","styles":["Folk","Dance","Party","Devotional","Wedding"],"style":"Folk","energy":4,"year":2020,"hook":[35,95]},{"id":"id5_3dKvEBg","title":"Dhak Baja Kashor Baja","artist":"Shreya Ghoshal","lang":"Bengali","styles":["Dance","Party","Wedding","Folk","Devotional"],"style":"Dance","energy":4,"year":2019,"hook":[40,70]},{"id":"45O8KBhSZ0I","title":"Durge Durge Durgatinashini","artist":"Asha Bhosle, Swapan Chakraborty","lang":"Bengali","styles":["Devotional","Folk","Retro","Dance","Party"],"style":"Devotional","energy":4,"year":1988,"hook":[30,90]},{"id":"wV2PMtnLTkc","title":"Habudubu Habudubu","artist":"Zubeen Garg, Akriti Kakkar","lang":"Bengali","styles":["Dance","Party","Romantic","Wedding"],"style":"Dance","energy":4,"year":2012,"hook":[35,95]},{"id":"3bfoPeSLYXQ","title":"Mon Bebagi","artist":"Kunal Ganjawala, Akriti Kakkar, Rana Majumder","lang":"Bengali","styles":["Dance","Party","Romantic","Wedding"],"style":"Dance","energy":4,"year":2011,"hook":[45,105]},{"id":"Z-nLjpG6OHA","title":"Prem Ki Bujhini","artist":"Zubeen Garg, Akriti Kakkar","lang":"Bengali","styles":["Dance","Party","Romantic","Wedding"],"style":"Dance","energy":4,"year":2011,"hook":[40,100]},{"id":"oh-btKnbTpY","title":"Tumpa","artist":"Roddur Roy","lang":"Bengali","styles":["Dance","Party"],"style":"Dance","energy":4,"year":2020,"hook":[30,60]},{"id":"VlAc7xStBfc","title":"Vitor Bahir Puira Kala","artist":"Baul Sukumar","lang":"Bengali","styles":["Folk","Dance","Party","Devotional","Wedding"],"style":"Folk","energy":4,"year":2022,"hook":[40,100]},{"id":"nryrK9xjgU8","title":"Aaj Ei Dintake","artist":"Kishore Kumar","lang":"Bengali","styles":["Retro","Romantic","Chill","Wedding"],"style":"Retro","energy":3,"year":1985,"hook":[40,100]},{"id":"sr1CPFATLN4","title":"Amra Shobai Raja","artist":"Various Artists","lang":"Bengali","styles":["Folk","Dance","Party","Chill"],"style":"Folk","energy":3,"year":2000,"hook":[30,90]},{"id":"7NLfpsNHmZI","title":"Bhalobashar Morshum","artist":"Shreya Ghoshal, Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":3,"year":2022,"hook":[35,95]},{"id":"AJTkBqJXAv4","title":"Chirodini Tumi Je Amar","artist":"Kishore Kumar","lang":"Bengali","styles":["Retro","Romantic","Chill","Wedding"],"style":"Retro","energy":3,"year":1987,"hook":[55,115]},{"id":"yYKHuW_FS_U","title":"Coffee Houser Sei Adda","artist":"Manna Dey","lang":"Bengali","styles":["Retro","Chill","Party"],"style":"Retro","energy":3,"year":1983,"hook":[50,110]},{"id":"U2xrwSBJjGM","title":"Ei Bhalo Ei Kharap","artist":"Arijit Singh, Monali Thakur","lang":"Bengali","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":3,"year":2014,"hook":[40,100]},{"id":"3ROgzAPz_H0","title":"Ek Palaker Ektu Dekha","artist":"Kishore Kumar","lang":"Bengali","styles":["Retro","Romantic","Chill","Wedding"],"style":"Retro","energy":3,"year":1958,"hook":[35,95]},{"id":"5Dsgomkkp1I","title":"Esho Shyamolo Sundoro","artist":"Various Artists","lang":"Bengali","styles":["Folk","Chill","Devotional","Dance"],"style":"Folk","energy":3,"year":2000,"hook":[35,95]},{"id":"tw9QGZDjddY","title":"Gram Chara Oi Ranga Matir Poth","artist":"Hemanta Mukherjee","lang":"Bengali","styles":["Folk","Retro","Chill","Dance"],"style":"Folk","energy":3,"year":1954,"hook":[30,90]},{"id":"zKNQPgSnQdM","title":"Ki Kore Toke Bolbo","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":3,"year":2013,"hook":[45,105]},{"id":"vHSvTe_pGXM","title":"Ore Neel Doriya","artist":"Abdul Jabbar","lang":"Bengali","styles":["Folk","Retro","Chill","Romantic"],"style":"Folk","energy":3,"year":1978,"hook":[35,95]},{"id":"2xaaAubu8K0","title":"Parbona","artist":"Arijit Singh, Prashmita Paul","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":3,"year":2014,"hook":[55,115]},{"id":"3Wgcahbn0cE","title":"Shudhu Ektukhani Chaoa","artist":"Kishore Kumar, Geeta Dutt","lang":"Bengali","styles":["Retro","Romantic","Chill","Wedding"],"style":"Retro","energy":3,"year":1958,"hook":[40,100]},{"id":"p6N4ZNKr6mo","title":"Tomake Chai","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":3,"year":2016,"hook":[50,110]},{"id":"zPCwgp-S_h0","title":"Abar Phire Ele","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2020,"hook":[40,100]},{"id":"s_Pn76DLtms","title":"Akash Bhora Surjo Tara","artist":"Debabrata Biswas","lang":"Bengali","styles":["Retro","Chill","Folk","Devotional"],"style":"Retro","energy":2,"year":1965,"hook":[40,100]},{"id":"2z28VixeQtU","title":"Amar Raat Pohalo","artist":"Lopamudra Mitra","lang":"Bengali","styles":["Chill","Folk","Devotional","Romantic"],"style":"Chill","energy":2,"year":2026,"hook":[40,100]},{"id":"cyVDGS1QDgE","title":"Amaro Porano Jaha Chay","artist":"Various Artists","lang":"Bengali","styles":["Romantic","Chill","Folk","Wedding"],"style":"Romantic","energy":2,"year":2000,"hook":[40,100]},{"id":"lsDYR6LiY2Y","title":"Ami Chini Go Chini Tomare","artist":"Kishore Kumar","lang":"Bengali","styles":["Retro","Romantic","Chill","Folk"],"style":"Retro","energy":2,"year":1964,"hook":[30,90]},{"id":"dfKnSkJGCYI","title":"Bhalobasa Jaak","artist":"Arijit Singh, Somlata Acharyya Chowdhury","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2017,"hook":[45,105]},{"id":"CwCG00-2xIA","title":"Bhalobashi Bhalobashi","artist":"Various Artists","lang":"Bengali","styles":["Romantic","Chill","Folk","Wedding"],"style":"Romantic","energy":2,"year":2000,"hook":[35,95]},{"id":"8KSiDa-ZkuA","title":"Bojhena Shey Bojhena","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2012,"hook":[45,75]},{"id":"Z8_H7-igHQY","title":"Boro Asha Kore Esechhi","artist":"Hemanta Mukherjee, Arundhati Holme Chowdhury","lang":"Bengali","styles":["Devotional","Retro","Chill"],"style":"Devotional","energy":2,"year":1982,"hook":[45,105]},{"id":"uKW3hzB0mCo","title":"Hoyto Tomari Janya","artist":"Manna Dey","lang":"Bengali","styles":["Retro","Romantic","Chill"],"style":"Retro","energy":2,"year":1969,"hook":[40,100]},{"id":"I2xmeXmR1Jc","title":"Jago Tumi Jago","artist":"Divyaa Roy","lang":"Bengali","styles":["Devotional","Chill","Folk"],"style":"Devotional","energy":2,"year":2021,"hook":[40,100]},{"id":"8NbpwbrJrFA","title":"Ke Tui Bol","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2015,"hook":[50,110]},{"id":"PGA2AFxBqdk","title":"Mangal Deep Jwele","artist":"Lata Mangeshkar","lang":"Bengali","styles":["Devotional","Retro","Wedding","Chill"],"style":"Devotional","energy":2,"year":1983,"hook":[45,105]},{"id":"V4EVWIgu0y8","title":"Mon Majhi Re","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Folk"],"style":"Romantic","energy":2,"year":2013,"hook":[55,115]},{"id":"sKTaOPbjdko","title":"Mon Re Krishi Kaj Jano Na","artist":"Dhananjay Bhattacharya","lang":"Bengali","styles":["Devotional","Retro","Folk","Chill"],"style":"Devotional","energy":2,"year":1960,"hook":[40,100]},{"id":"-1yqYrnJpCw","title":"Muche Jaowa Dinguli","artist":"Hemanta Mukherjee","lang":"Bengali","styles":["Retro","Chill","Romantic"],"style":"Retro","energy":2,"year":1958,"hook":[40,100]},{"id":"yapaJV_46mg","title":"Oboseshe","artist":"Arijit Singh","lang":"Bengali","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2022,"hook":[45,105]},{"id":"T3z3PGpoD1w","title":"Prangone Mor Shirish Shakhay","artist":"Hemanta Mukherjee","lang":"Bengali","styles":["Retro","Chill","Folk","Devotional"],"style":"Retro","energy":2,"year":1961,"hook":[35,95]},{"id":"Q2aPJT1Ex0k","title":"Purano Sei Diner Katha","artist":"Hemanta Mukherjee","lang":"Bengali","styles":["Retro","Chill","Folk","Romantic"],"style":"Retro","energy":2,"year":1970,"hook":[35,95]},{"id":"uAEEKG8mmsU","title":"Sei Raate Raat Chhilo Purnima","artist":"Kishore Kumar","lang":"Bengali","styles":["Retro","Romantic","Chill"],"style":"Retro","energy":2,"year":1964,"hook":[45,105]},{"id":"ZAYyR_aHdbI","title":"Tobu Mone Rekho","artist":"Shirin Soraiya","lang":"Bengali","styles":["Chill","Folk","Romantic","Devotional"],"style":"Chill","energy":2,"year":2026,"hook":[45,105]},{"id":"TBVIDnxcSdg","title":"Tomarei Koriyachi Jiboner Dhruvotara","artist":"Various Artists","lang":"Bengali","styles":["Romantic","Chill","Folk","Devotional"],"style":"Romantic","energy":2,"year":2000,"hook":[40,100]},{"id":"7GHfwgYzZEc","title":"Aamar Sadh Na Mitilo","artist":"Pannalal Bhattacharya","lang":"Bengali","styles":["Devotional","Retro","Chill"],"style":"Devotional","energy":1,"year":1950,"hook":[40,100]},{"id":"LMi5-LUTu8I","title":"Sakali Tomari Ichha","artist":"Pannalal Bhattacharya","lang":"Bengali","styles":["Devotional","Retro","Chill"],"style":"Devotional","energy":1,"year":1960,"hook":[35,95]},{"id":"uuCFRaFWjwY","title":"Amplifier","artist":"Imran Khan","lang":"Punjabi","styles":["Dance","Party","Bhangra","Rap"],"style":"Dance","energy":5,"year":2009,"hook":[55,115]},{"id":"NwdQx2P_ytk","title":"Bijlee Bijlee","artist":"Harrdy Sandhu","lang":"Punjabi","styles":["Dance","Party"],"style":"Dance","energy":5,"year":2021,"hook":[25,85]},{"id":"dCmp56tSSmA","title":"Born To Shine","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Dance","Party","Bhangra"],"style":"Dance","energy":5,"year":2020,"hook":[35,65]},{"id":"4tywp83zkmk","title":"Cheques","artist":"Shubh","lang":"Punjabi","styles":["Rap","Party","Dance"],"style":"Rap","energy":5,"year":2023,"hook":[25,85]},{"id":"bzW9fmwcmG4","title":"Daru Badnam","artist":"Kamal Kahlon & Param Singh","lang":"Punjabi","styles":["Dance","Party","Bhangra","Wedding"],"style":"Dance","energy":5,"year":2016,"hook":[40,100]},{"id":"T7JQHM5Leao","title":"Gal Ban Gayi","artist":"Sukbir","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":2016,"hook":[30,90]},{"id":"OAKag1aFDy8","title":"Gur Nalon Ishq Mitha","artist":"Bally Sagoo","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":1991,"hook":[20,80]},{"id":"hjWf8A0YNSE","title":"High Rated Gabru","artist":"Guru Randhawa","lang":"Punjabi","styles":["Dance","Party","Bhangra"],"style":"Dance","energy":5,"year":2017,"hook":[30,90]},{"id":"15Sjjl_24x0","title":"Laembadgini","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Dance","Party","Bhangra","Wedding"],"style":"Dance","energy":5,"year":2016,"hook":[35,95]},{"id":"udra3Mfw2oo","title":"London Thumakda","artist":"Labh Janjua, Sonu Kakkar, Neha Kakkar","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":2014,"hook":[30,90]},{"id":"1EadhOBcfI0","title":"Morni Banke","artist":"Guru Randhawa, Neha Kakkar","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":2018,"hook":[35,95]},{"id":"x9WO2ieJMYk","title":"Mundian To Bach Ke","artist":"Panjabi MC","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":2002,"hook":[10,70]},{"id":"8qs2dZO6wcc","title":"Naah","artist":"Harrdy Sandhu","lang":"Punjabi","styles":["Dance","Party"],"style":"Dance","energy":5,"year":2017,"hook":[20,80]},{"id":"xB9-dsTC_0U","title":"Patiala Peg","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Dance","Party","Bhangra","Wedding"],"style":"Dance","energy":5,"year":2014,"hook":[25,85]},{"id":"YmXJp4RtBCM","title":"Proper Patola","artist":"Diljit Dosanjh, Badshah, Aastha Gill","lang":"Punjabi","styles":["Dance","Party","Rap","Wedding"],"style":"Dance","energy":5,"year":2018,"hook":[15,75]},{"id":"w_HaezV0DqI","title":"Sadi Gali","artist":"Lehmber Hussainpuri","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":2011,"hook":[40,100]},{"id":"qk2WMmiiVFE","title":"Same Beef","artist":"Sidhu Moose Wala & Bohemia","lang":"Punjabi","styles":["Rap","Party"],"style":"Rap","energy":5,"year":2019,"hook":[40,100]},{"id":"pfVODjDBFxU","title":"Satisfya","artist":"Imran Khan","lang":"Punjabi","styles":["Dance","Party","Bhangra","Rap"],"style":"Dance","energy":5,"year":2013,"hook":[60,120]},{"id":"LK7-_dgAVQE","title":"Tauba Tauba","artist":"Karan Aujla","lang":"Punjabi","styles":["Dance","Party","Romantic"],"style":"Dance","energy":5,"year":2024,"hook":[20,80]},{"id":"eZ2PtEx9-ls","title":"Tunak Tunak Tun","artist":"Daler Mehndi","lang":"Punjabi","styles":["Dance","Party","Wedding","Bhangra"],"style":"Dance","energy":5,"year":1998,"hook":[15,75]},{"id":"MsTW5cyWKj4","title":"5 Taara","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Dance","Party","Bhangra"],"style":"Dance","energy":4,"year":2015,"hook":[30,90]},{"id":"xR3V5Ow2dTI","title":"Baller","artist":"Shubh","lang":"Punjabi","styles":["Rap","Party"],"style":"Rap","energy":4,"year":2022,"hook":[20,80]},{"id":"VNs_cCtdbPc","title":"Brown Munde","artist":"AP Dhillon, Gurinder Gill, Shinda Kahlon","lang":"Punjabi","styles":["Rap","Party","Dance"],"style":"Rap","energy":4,"year":2020,"hook":[42,72]},{"id":"cl0a3i2wFcc","title":"G.O.A.T.","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Dance","Party","Bhangra"],"style":"Dance","energy":4,"year":2020,"hook":[50,80]},{"id":"cqP8I5aaud8","title":"Insane","artist":"AP Dhillon","lang":"Punjabi","styles":["Party","Dance","Rap","Chill"],"style":"Party","energy":4,"year":2021,"hook":[30,90]},{"id":"dZ0fwJojhrs","title":"Lahore","artist":"Guru Randhawa","lang":"Punjabi","styles":["Dance","Party","Romantic"],"style":"Dance","energy":4,"year":2017,"hook":[30,90]},{"id":"YZAFd9o3RYQ","title":"Legend","artist":"Sidhu Moose Wala","lang":"Punjabi","styles":["Rap"],"style":"Rap","energy":4,"year":2019,"hook":[35,95]},{"id":"RKioDWlajvo","title":"Lehanga","artist":"Jass Manak","lang":"Punjabi","styles":["Romantic","Dance","Wedding"],"style":"Romantic","energy":4,"year":2019,"hook":[35,95]},{"id":"mH_LFkWxpI0","title":"Lover","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Romantic","Dance","Party"],"style":"Romantic","energy":4,"year":2021,"hook":[20,80]},{"id":"hBlO1i_WTiY","title":"Old Skool","artist":"Prem Dhillon & Sidhu Moose Wala","lang":"Punjabi","styles":["Rap","Party","Dance"],"style":"Rap","energy":4,"year":2020,"hook":[20,80]},{"id":"hGsVLXnFgbA","title":"Slowly Slowly","artist":"Guru Randhawa & Pitbull","lang":"Punjabi","styles":["Dance","Party","Rap"],"style":"Dance","energy":4,"year":2019,"hook":[30,90]},{"id":"GgmFC8y8q3k","title":"So High","artist":"Sidhu Moose Wala","lang":"Punjabi","styles":["Rap","Party"],"style":"Rap","energy":4,"year":2017,"hook":[45,105]},{"id":"cWMxCE2HTag","title":"Softly","artist":"Karan Aujla","lang":"Punjabi","styles":["Dance","Party","Romantic"],"style":"Dance","energy":4,"year":2023,"hook":[30,90]},{"id":"79oxuuvx1JE","title":"Suit Suit","artist":"Guru Randhawa & Arjun","lang":"Punjabi","styles":["Dance","Romantic","Wedding"],"style":"Dance","energy":4,"year":2017,"hook":[10,70]},{"id":"n_FCrCQ6-bA","title":"295","artist":"Sidhu Moose Wala","lang":"Punjabi","styles":["Rap","Chill","Sad"],"style":"Rap","energy":3,"year":2021,"hook":[45,105]},{"id":"k85UB5b6pJU","title":"Admirin' You","artist":"Karan Aujla","lang":"Punjabi","styles":["Romantic","Chill","Dance"],"style":"Romantic","energy":3,"year":2023,"hook":[35,95]},{"id":"h18s7zlYOyg","title":"Baari","artist":"Bilal Saeed & Momina Mustehsan","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":3,"year":2019,"hook":[40,100]},{"id":"P-DhwN87JDY","title":"Do You Know","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Romantic","Chill"],"style":"Romantic","energy":3,"year":2016,"hook":[40,100]},{"id":"hVCYwwFwGEE","title":"Duniya","artist":"Akhil","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":3,"year":2019,"hook":[50,110]},{"id":"vX2cDW8LUWk","title":"Excuses","artist":"AP Dhillon, Gurinder Gill","lang":"Punjabi","styles":["Chill","Romantic","Sad"],"style":"Chill","energy":3,"year":2020,"hook":[50,110]},{"id":"2eliQ_KR8yA","title":"Khaab","artist":"Akhil","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":3,"year":2016,"hook":[50,110]},{"id":"YpkJO_GrCo0","title":"Laung Laachi","artist":"Mannat Noor","lang":"Punjabi","styles":["Romantic","Wedding","Bhangra"],"style":"Romantic","energy":3,"year":2018,"hook":[45,105]},{"id":"PjTU0DmBWiU","title":"Prada","artist":"Jass Manak","lang":"Punjabi","styles":["Romantic","Chill"],"style":"Romantic","energy":3,"year":2018,"hook":[30,90]},{"id":"RQaVzbxZqXY","title":"Raat Di Gedi","artist":"Diljit Dosanjh","lang":"Punjabi","styles":["Romantic","Chill","Dance"],"style":"Romantic","energy":3,"year":2017,"hook":[45,105]},{"id":"nqUN530Rgtw","title":"Summer High","artist":"AP Dhillon","lang":"Punjabi","styles":["Chill","Romantic","Dance"],"style":"Chill","energy":3,"year":2022,"hook":[25,85]},{"id":"Jtzn9OQ20Vk","title":"Taareyan De Des","artist":"Prabh Gill","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":3,"year":2017,"hook":[45,105]},{"id":"hlvbDjksdCg","title":"Ban Ja Rani","artist":"Guru Randhawa","lang":"Punjabi","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2017,"hook":[15,75]},{"id":"hMy5za-m5Ew","title":"Filhall","artist":"B Praak","lang":"Punjabi","styles":["Romantic","Sad","Chill"],"style":"Romantic","energy":2,"year":2019,"hook":[60,120]},{"id":"YrUqw7uspKg","title":"Mann Bharrya","artist":"B Praak","lang":"Punjabi","styles":["Romantic","Sad","Chill"],"style":"Romantic","energy":2,"year":2017,"hook":[45,105]},{"id":"PVxc5mIHVuQ","title":"Pachtaoge","artist":"Arijit Singh","lang":"Punjabi","styles":["Romantic","Sad","Chill"],"style":"Romantic","energy":2,"year":2019,"hook":[55,115]},{"id":"7G4pRe3xB9w","title":"Photo","artist":"Karan Sehmbi","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":2,"year":2016,"hook":[45,105]},{"id":"9xVp8m0fJSg","title":"Qismat","artist":"Ammy Virk","lang":"Punjabi","styles":["Romantic","Sad","Chill"],"style":"Romantic","energy":2,"year":2017,"hook":[50,110]},{"id":"WuHl5dZXuZc","title":"Sajjan Raazi","artist":"Satinder Sartaaj","lang":"Punjabi","styles":["Romantic","Chill","Sad"],"style":"Romantic","energy":2,"year":2016,"hook":[60,120]},{"id":"2ogKpj5QuSY","title":"Aaluma Doluma","artist":"Anirudh Ravichander, Badshah","lang":"Tamil","styles":["Dance","Party","Gaana","Rap"],"style":"Dance","energy":5,"year":2015,"hook":[40,70]},{"id":"i1BqRYMFS08","title":"Appadi Podu","artist":"KK, Anuradha Sriram, Vidyasagar","lang":"Tamil","styles":["Dance","Party","Retro","Gaana","Wedding"],"style":"Dance","energy":5,"year":2004,"hook":[20,80]},{"id":"KUN5Uf9mObQ","title":"Arabic Kuthu","artist":"Anirudh Ravichander, Jonita Gandhi","lang":"Tamil","styles":["Dance","Party","Wedding","Gaana"],"style":"Dance","energy":5,"year":2022,"hook":[45,105]},{"id":"IqwIOlhfCak","title":"Badass","artist":"Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Rap"],"style":"Dance","energy":5,"year":2023,"hook":[20,80]},{"id":"hAn75DAONqs","title":"Chennai City Gangsta","artist":"Anirudh Ravichander, Hard Kaur, Hiphop Tamizha, Country Chicken","lang":"Tamil","styles":["Rap","Party","Dance","Gaana"],"style":"Rap","energy":5,"year":2013,"hook":[30,90]},{"id":"rsJ-LGpE7Lc","title":"Chikitu","artist":"T. Rajendar, Anirudh Ravichander, Arivu","lang":"Tamil","styles":["Dance","Party","Gaana","Retro","Rap"],"style":"Dance","energy":5,"year":2025,"hook":[30,90]},{"id":"FdVuB1G2G_g","title":"Chumma Kizhi","artist":"S. P. Balasubrahmanyam, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Retro","Wedding","Gaana"],"style":"Dance","energy":5,"year":2019,"hook":[30,90]},{"id":"1F3hm6MfR1k","title":"Hukum","artist":"Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Rap","Gaana"],"style":"Dance","energy":5,"year":2023,"hook":[25,85]},{"id":"2VOL-VWXMnQ","title":"Jalabulajangu","artist":"Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Gaana","Rap","Wedding"],"style":"Dance","energy":5,"year":2021,"hook":[30,90]},{"id":"YKmTjVYMHTk","title":"Jimikki Ponnu","artist":"Anirudh Ravichander, Jonita Gandhi","lang":"Tamil","styles":["Dance","Party","Wedding","Gaana","Retro"],"style":"Dance","energy":5,"year":2022,"hook":[35,95]},{"id":"RVLNBVK8auM","title":"Kaavaalaa","artist":"Shilpa Rao, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Wedding","Retro"],"style":"Dance","energy":5,"year":2023,"hook":[40,100]},{"id":"yG2MoXdFB34","title":"Kanimaa","artist":"Santhosh Narayanan, The Indian Choral Ensemble","lang":"Tamil","styles":["Dance","Party","Wedding","Gaana","Retro"],"style":"Dance","energy":5,"year":2025,"hook":[35,95]},{"id":"5lN3XXb8FOc","title":"Kodana Kodi","artist":"Ranina Reddy, Suvi Suresh, Rahul Nambiar, Yuvan Shankar Raja","lang":"Tamil","styles":["Dance","Party","Retro","Gaana"],"style":"Dance","energy":5,"year":2008,"hook":[35,95]},{"id":"AiD6SOOBKZI","title":"Manasilaayo","artist":"Malaysia Vasudevan, Yugendran Vasudevan, Anirudh Ravichander, Deepthi Suresh","lang":"Tamil","styles":["Dance","Party","Retro","Wedding","Gaana"],"style":"Dance","energy":5,"year":2024,"hook":[40,100]},{"id":"88iypMO9H7g","title":"Marana Mass","artist":"S. P. Balasubrahmanyam, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Retro","Gaana","Wedding"],"style":"Dance","energy":5,"year":2018,"hook":[30,90]},{"id":"2qCpY38ompo","title":"Monica","artist":"Sublahshini, Anirudh Ravichander, Asal Kolaar","lang":"Tamil","styles":["Dance","Party","Retro","Gaana","Rap"],"style":"Dance","energy":5,"year":2025,"hook":[35,95]},{"id":"3wDiqlTNlfQ","title":"Naa Ready","artist":"Vijay, Anirudh Ravichander, Asal Kolaar","lang":"Tamil","styles":["Dance","Party","Rap","Gaana"],"style":"Dance","energy":5,"year":2023,"hook":[30,90]},{"id":"4Bsc2uI_LsM","title":"Oorum Blood","artist":"Sai Abhyankkar, Paal Dabba, Deepthi Suresh","lang":"Tamil","styles":["Dance","Party","Rap","Gaana"],"style":"Dance","energy":5,"year":2025,"hook":[30,90]},{"id":"OXHTlMPbX7o","title":"Powerhouse","artist":"Arivu, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Rap","Gaana"],"style":"Dance","energy":5,"year":2025,"hook":[30,90]},{"id":"paDG3S3UmQM","title":"Private Party","artist":"Anirudh Ravichander, Jonita Gandhi","lang":"Tamil","styles":["Dance","Party","Rap"],"style":"Dance","energy":5,"year":2022,"hook":[30,90]},{"id":"x6Q7c9RyMzk","title":"Rowdy Baby","artist":"Dhanush, Dhee, Yuvan Shankar Raja","lang":"Tamil","styles":["Dance","Party","Romantic"],"style":"Dance","energy":5,"year":2018,"hook":[55,85]},{"id":"vB7Y2wcBAZw","title":"Salambala","artist":"Sai Abhyankkar, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Rap"],"style":"Dance","energy":5,"year":2025,"hook":[35,95]},{"id":"6FaNntxaq9c","title":"Selfie Pulla","artist":"Vijay, Sunidhi Chauhan, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Wedding","Retro"],"style":"Dance","energy":5,"year":2014,"hook":[35,95]},{"id":"ZVx_ELdttg8","title":"Sodakku","artist":"Anthony Daasan, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Gaana","Retro","Wedding"],"style":"Dance","energy":5,"year":2017,"hook":[25,85]},{"id":"fRD_3vJagxk","title":"Vaathi Coming","artist":"Anirudh Ravichander, Vijay","lang":"Tamil","styles":["Dance","Party","Gaana"],"style":"Dance","energy":5,"year":2021,"hook":[48,78]},{"id":"DV7nV9W7y-0","title":"Chellamma","artist":"Anirudh Ravichander, Jonita Gandhi","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":4,"year":2020,"hook":[40,100]},{"id":"j64M3CACcr4","title":"Dippam Dappam","artist":"Anthony Daasan, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Gaana","Romantic","Wedding"],"style":"Dance","energy":4,"year":2022,"hook":[40,100]},{"id":"Y0eErsVNK-I","title":"Don'u Don'u Don'u","artist":"Anirudh Ravichander, Alisha Thomas","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":4,"year":2015,"hook":[45,105]},{"id":"eYq7WapuDLU","title":"Enjoy Enjaami","artist":"Dhee, Arivu, Santhosh Narayanan","lang":"Tamil","styles":["Rap","Chill","Dance","Party","Gaana"],"style":"Rap","energy":4,"year":2021,"hook":[45,105]},{"id":"GrQMQZ9BwP4","title":"Ethir Neechal","artist":"Anirudh Ravichander, Yo Yo Honey Singh, Hiphop Tamizha","lang":"Tamil","styles":["Rap","Party","Dance"],"style":"Rap","energy":4,"year":2013,"hook":[35,95]},{"id":"AAq06bS8UZM","title":"Golden Sparrow","artist":"Sublahshini, G. V. Prakash Kumar, Dhanush, Arivu","lang":"Tamil","styles":["Dance","Party","Romantic","Chill","Wedding","Rap"],"style":"Dance","energy":4,"year":2024,"hook":[40,100]},{"id":"2bYvSj3Ps24","title":"Kaasu Panam","artist":"Gana Bala, Anthony Daasan, Santhosh Narayanan","lang":"Tamil","styles":["Gaana","Rap","Party","Dance","Retro"],"style":"Gaana","energy":4,"year":2013,"hook":[30,90]},{"id":"nCNqPgXDYhY","title":"Kutti Story","artist":"Vijay, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Chill","Wedding"],"style":"Dance","energy":4,"year":2020,"hook":[40,100]},{"id":"uI_ug1H6u0k","title":"Mersalaayitten","artist":"Anirudh Ravichander, Neeti Mohan","lang":"Tamil","styles":["Dance","Party","Romantic","Wedding"],"style":"Dance","energy":4,"year":2014,"hook":[40,100]},{"id":"n0RIgky8nzc","title":"Singari","artist":"Pradeep Ranganathan, Sai Abhyankkar, Sai Smriti","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding","Gaana"],"style":"Romantic","energy":4,"year":2025,"hook":[35,95]},{"id":"Lyr6c84d5AI","title":"Two Two Two","artist":"Anirudh Ravichander, Sunidhi Chauhan, Sanjana Kalmanje","lang":"Tamil","styles":["Dance","Party","Romantic","Wedding"],"style":"Dance","energy":4,"year":2021,"hook":[35,95]},{"id":"UvQ9y4w8unE","title":"Ullaallaa","artist":"Nakash Aziz, Inno Genga, Anirudh Ravichander","lang":"Tamil","styles":["Dance","Party","Retro","Wedding"],"style":"Dance","energy":4,"year":2018,"hook":[35,95]},{"id":"a3Ue-LN5B9U","title":"Aasa Kooda","artist":"Sai Abhyankkar, Sai Smriti","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":3,"year":2024,"hook":[40,100]},{"id":"YFYiTS46x-8","title":"Hosanna","artist":"Vijay Prakash, Suzanne D'Mello, Blaaze, A. R. Rahman","lang":"Tamil","styles":["Romantic","Chill","Retro","Wedding","Rap"],"style":"Romantic","energy":3,"year":2010,"hook":[55,115]},{"id":"iPimqm8a1Nk","title":"Kalyaana Vayasu","artist":"Anirudh Ravichander","lang":"Tamil","styles":["Romantic","Chill","Wedding","Dance"],"style":"Romantic","energy":3,"year":2018,"hook":[45,105]},{"id":"VU23OPQ1Pmc","title":"Katchi Sera","artist":"Sai Abhyankkar","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":3,"year":2024,"hook":[45,105]},{"id":"LHnNoDU5DAE","title":"Oh Penne","artist":"Vishal Dadlani, Anirudh Ravichander","lang":"Tamil","styles":["Romantic","Chill","Dance","Wedding"],"style":"Romantic","energy":3,"year":2013,"hook":[45,105]},{"id":"b68HETiNO98","title":"Pavazha Malli","artist":"Sai Abhyankkar, Shruti Haasan","lang":"Tamil","styles":["Romantic","Chill","Wedding","Dance"],"style":"Romantic","energy":3,"year":2026,"hook":[45,105]},{"id":"iiVANEoXeLY","title":"Sirikkadhey","artist":"Arjun Kanungo, Srinidhi Venkatesh, Anirudh Ravichander","lang":"Tamil","styles":["Romantic","Chill","Wedding","Dance"],"style":"Romantic","energy":3,"year":2016,"hook":[50,110]},{"id":"_e45NEdNMXE","title":"Vizhi Veekura","artist":"Sai Abhyankkar, Sai Smriti","lang":"Tamil","styles":["Romantic","Chill","Dance"],"style":"Romantic","energy":3,"year":2025,"hook":[50,110]},{"id":"YR12Z8f1Dh8","title":"Why This Kolaveri Di","artist":"Dhanush, Anirudh Ravichander","lang":"Tamil","styles":["Party","Chill","Rap","Retro"],"style":"Party","energy":3,"year":2011,"hook":[50,110]},{"id":"juHpoMK3AuQ","title":"Munbe Vaa","artist":"Shreya Ghoshal, Naresh Iyer, A. R. Rahman","lang":"Tamil","styles":["Romantic","Chill","Retro","Wedding"],"style":"Romantic","energy":2,"year":2006,"hook":[60,120]},{"id":"-hZIVX0iv9w","title":"Nallaru Po","artist":"Sai Abhyankkar, Tippu, Mohit Chauhan","lang":"Tamil","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2025,"hook":[55,115]},{"id":"4bZ-MAOLbGc","title":"Thangamey","artist":"Anirudh Ravichander","lang":"Tamil","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2015,"hook":[55,115]},{"id":"ew1fKCWb_M4","title":"Vaseegara","artist":"Bombay Jayashri, Harris Jayaraj","lang":"Tamil","styles":["Romantic","Chill","Retro","Wedding"],"style":"Romantic","energy":2,"year":2001,"hook":[50,110]},{"id":"StCEOxseXQI","title":"Bangaru Kodi Petta","artist":"S. P. Balasubrahmanyam, K. S. Chithra","lang":"Telugu","styles":["Retro","Dance","Party","Mass","Wedding"],"style":"Retro","energy":5,"year":1992,"hook":[20,80]},{"id":"Er8D49RPLCs","title":"Boss Party","artist":"Nakash Aziz, Devi Sri Prasad, Haripriya","lang":"Telugu","styles":["Party","Mass","Rap"],"style":"Party","energy":5,"year":2022,"hook":[25,85]},{"id":"JcUR_J0-Dko","title":"Chikubuku Chikubuku Raile","artist":"S. P. Balasubrahmanyam, Sujatha Mohan","lang":"Telugu","styles":["Retro","Dance","Party","Rap"],"style":"Retro","energy":5,"year":1993,"hook":[10,70]},{"id":"pc_784hcQxI","title":"Daakko Daakko Meka","artist":"Sivam, Devi Sri Prasad","lang":"Telugu","styles":["Rap","Mass","Dance"],"style":"Rap","energy":5,"year":2021,"hook":[45,105]},{"id":"22IEnKGVuUY","title":"Daavudi","artist":"Nakash Aziz, Akasa, Anirudh Ravichander","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2024,"hook":[20,80]},{"id":"jGetqo_SC9U","title":"Eyy Bidda Idhi Naa Adda","artist":"Nakash Aziz, Devi Sri Prasad","lang":"Telugu","styles":["Rap","Mass","Party"],"style":"Rap","energy":5,"year":2021,"hook":[35,95]},{"id":"g44VQxMcFH4","title":"Fear Song","artist":"Anirudh Ravichander","lang":"Telugu","styles":["Mass","Party","Rap","Dance"],"style":"Mass","energy":5,"year":2024,"hook":[30,90]},{"id":"cp-8abRrT6g","title":"Galli Ka Ganesh","artist":"Rahul Sipligunj","lang":"Telugu","styles":["Rap","Dance","Party","Mass"],"style":"Rap","energy":5,"year":2017,"hook":[20,80]},{"id":"5ZEhYjTV8RQ","title":"Jimpak Chipak","artist":"MC Mike, Sunny Austin, MC Uneek, Om Sripathi","lang":"Telugu","styles":["Rap","Dance","Party"],"style":"Rap","energy":5,"year":2016,"hook":[15,75]},{"id":"Hiiae2lRw9U","title":"Jinthaak","artist":"Bheems Ceciroleo, Mangli","lang":"Telugu","styles":["Mass","Dance","Party"],"style":"Mass","energy":5,"year":2022,"hook":[35,95]},{"id":"LZXJUE9OH_0","title":"Kissik","artist":"Sublahshini, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2024,"hook":[35,95]},{"id":"gh3FyLT7WVg","title":"Kurchi Madathapetti","artist":"Sahithi Chaganti, Sri Krishna, Thaman S","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2023,"hook":[40,100]},{"id":"OsU0CGZoV8E","title":"Naatu Naatu","artist":"Rahul Sipligunj, Kaala Bhairava, MM Keeravaani","lang":"Telugu","styles":["Dance","Party","Mass","Wedding"],"style":"Dance","energy":5,"year":2022,"hook":[60,90]},{"id":"gdt-yIgm2zc","title":"OMG Daddy","artist":"Rahul Sipligunj, Roll Rida, Blaaze, Lady Kash, Rahul Nambiar","lang":"Telugu","styles":["Rap","Dance","Party","Mass"],"style":"Rap","energy":5,"year":2020,"hook":[15,75]},{"id":"u_wB6byrl5k","title":"Oo Antava Oo Oo Antava","artist":"Indravathi Chauhan, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2021,"hook":[30,90]},{"id":"m7gCn9u9bM4","title":"Peelings","artist":"Shankarr Babu Kandukoori, Laxmi Dasa, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2024,"hook":[40,100]},{"id":"B5S2xQU4BQk","title":"Poonakaalu Loading","artist":"Ram Miriyala, Roll Rida","lang":"Telugu","styles":["Rap","Dance","Party","Mass","Wedding"],"style":"Rap","energy":5,"year":2023,"hook":[20,80]},{"id":"uG-HSYxwEG4","title":"Pushpa Pushpa","artist":"Nakash Aziz, Deepak Blue, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass","Rap"],"style":"Dance","energy":5,"year":2024,"hook":[55,115]},{"id":"wFAj0pW6xX0","title":"Ramuloo Ramulaa","artist":"Anurag Kulkarni, Mangli, Thaman S","lang":"Telugu","styles":["Dance","Party","Mass","Wedding"],"style":"Dance","energy":5,"year":2019,"hook":[50,110]},{"id":"ZG1Su0QwPYs","title":"Rangamma Mangamma","artist":"M. M. Manasi","lang":"Telugu","styles":["Wedding","Dance","Party","Mass"],"style":"Wedding","energy":5,"year":2018,"hook":[15,75]},{"id":"-ZAnN6groJw","title":"Saami Saami","artist":"Mounika Yadav, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2021,"hook":[45,105]},{"id":"1ozmyl1ZEyY","title":"Saranga Dariya","artist":"Mangli, Pawan Ch","lang":"Telugu","styles":["Dance","Wedding","Party"],"style":"Dance","energy":5,"year":2021,"hook":[30,90]},{"id":"F5X694sak5U","title":"Seeti Maar","artist":"Jaspreet Jasz, Rita, Devi Sri Prasad","lang":"Telugu","styles":["Dance","Party","Mass"],"style":"Dance","energy":5,"year":2017,"hook":[45,105]},{"id":"I8c0-NEBqL0","title":"Tillu Anna DJ Pedithe","artist":"Ram Miriyala","lang":"Telugu","styles":["Dance","Party","Mass","Wedding"],"style":"Dance","energy":5,"year":2022,"hook":[15,75]},{"id":"YFfEFbC9_XQ","title":"Vachinde","artist":"Madhu Priya, Ramky","lang":"Telugu","styles":["Wedding","Dance","Party"],"style":"Wedding","energy":5,"year":2017,"hook":[20,80]},{"id":"tw5BPAtPgDA","title":"Abbanee Tiyyani Debba","artist":"S. P. Balasubrahmanyam, K. S. Chithra","lang":"Telugu","styles":["Retro","Dance","Romantic","Wedding"],"style":"Retro","energy":4,"year":1990,"hook":[15,75]},{"id":"jegcfQWRoZU","title":"Arupu","artist":"Roll Rida, Manisha Eerabathini","lang":"Telugu","styles":["Rap","Party"],"style":"Rap","energy":4,"year":2018,"hook":[30,90]},{"id":"-Z9jQn442Ts","title":"Cheliya Cheliya","artist":"Srinivas, Harini","lang":"Telugu","styles":["Retro","Romantic","Dance","Wedding"],"style":"Retro","energy":4,"year":2001,"hook":[30,90]},{"id":"gt8aKkjA0Uo","title":"Jallanta Kavvinta","artist":"K. S. Chithra","lang":"Telugu","styles":["Retro","Dance","Party"],"style":"Retro","energy":4,"year":1989,"hook":[15,75]},{"id":"LH6c2bTM8p0","title":"Sooseki","artist":"Shreya Ghoshal, Devi Sri Prasad","lang":"Telugu","styles":["Romantic","Dance"],"style":"Romantic","energy":4,"year":2024,"hook":[45,105]},{"id":"UfrT9zkwqDU","title":"Ticket Eh Konakunda","artist":"Ram Miriyala","lang":"Telugu","styles":["Rap","Party","Dance"],"style":"Rap","energy":4,"year":2023,"hook":[30,90]},{"id":"v5Hr5TdlZe4","title":"Ammaye Sannaga","artist":"Udit Narayan, Kavita Krishnamurthy","lang":"Telugu","styles":["Retro","Romantic","Wedding","Chill","Dance"],"style":"Retro","energy":3,"year":2001,"hook":[20,80]},{"id":"2mDCVzruYzQ","title":"Butta Bomma","artist":"Armaan Malik, Thaman S, Allu Arjun","lang":"Telugu","styles":["Romantic","Dance","Chill"],"style":"Romantic","energy":3,"year":2020,"hook":[45,75]},{"id":"9O-mBYAqM1c","title":"Chamkeela Angeelesi","artist":"Ram Miriyala, Dhee, Santhosh Narayanan","lang":"Telugu","styles":["Wedding","Romantic","Chill"],"style":"Wedding","energy":3,"year":2023,"hook":[25,85]},{"id":"_0ak7rWPlmU","title":"Chuttamalle","artist":"Shilpa Rao, Anirudh Ravichander","lang":"Telugu","styles":["Dance","Romantic","Chill"],"style":"Dance","energy":3,"year":2024,"hook":[35,95]},{"id":"KzZs04EIznk","title":"Greeku Veerudu","artist":"Sowmya Raoh","lang":"Telugu","styles":["Retro","Romantic","Wedding","Dance"],"style":"Retro","energy":3,"year":1996,"hook":[15,75]},{"id":"Vbu44JdN12s","title":"Kalaavathi","artist":"Sid Sriram, Thaman S","lang":"Telugu","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":3,"year":2022,"hook":[35,95]},{"id":"5MtKkdEiJzk","title":"Pillaa Raa","artist":"Anurag Kulkarni, Chaitan Bharadwaj","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":3,"year":2018,"hook":[45,105]},{"id":"OCg6BWlAXSw","title":"Samajavaragamana","artist":"Sid Sriram, Thaman S","lang":"Telugu","styles":["Romantic","Chill","Dance"],"style":"Romantic","energy":3,"year":2019,"hook":[30,90]},{"id":"Zz1M1iVEkwM","title":"Samayama","artist":"Anurag Kulkarni, Sithara Krishnakumar, Hesham Abdul Wahab","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":3,"year":2023,"hook":[30,90]},{"id":"evbYFsSJ4pU","title":"Adiga Adiga","artist":"Sid Sriram, Gopi Sundar","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2017,"hook":[30,90]},{"id":"MBlgaPguCaQ","title":"Aradhya","artist":"Sid Sriram, Chinmayi Sripada, Hesham Abdul Wahab","lang":"Telugu","styles":["Romantic","Chill","Wedding"],"style":"Romantic","energy":2,"year":2023,"hook":[40,100]},{"id":"r_ftWcWcfqQ","title":"Bujji Thalli","artist":"Javed Ali, Devi Sri Prasad","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2024,"hook":[50,110]},{"id":"ng96jwrJYVw","title":"Choosi Choodangane","artist":"Anurag Kulkarni, Sagar","lang":"Telugu","styles":["Wedding","Romantic","Chill"],"style":"Wedding","energy":2,"year":2018,"hook":[25,85]},{"id":"LPeZOE8ZIHI","title":"Inkem Inkem Inkem Kaavaale","artist":"Sid Sriram, Gopi Sundar","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2018,"hook":[35,95]},{"id":"9g2tgsYDUnE","title":"Inthandham","artist":"S. P. Charan, Vishal Chandrashekhar","lang":"Telugu","styles":["Romantic","Wedding","Chill"],"style":"Romantic","energy":2,"year":2022,"hook":[40,100]},{"id":"jwY0wDCQt4s","title":"Kaanunna Kalyanam","artist":"Anurag Kulkarni, Sinduri Vishal","lang":"Telugu","styles":["Wedding","Romantic","Chill"],"style":"Wedding","energy":2,"year":2022,"hook":[20,80]},{"id":"g5U5ShKaxkQ","title":"Kannullo Nee Roopame","artist":"Hariharan, K. S. Chithra","lang":"Telugu","styles":["Retro","Romantic","Wedding","Chill"],"style":"Retro","energy":2,"year":1996,"hook":[25,85]},{"id":"AXSm49NGkg8","title":"Mastaaru Mastaaru","artist":"Shweta Mohan","lang":"Telugu","styles":["Wedding","Romantic","Chill"],"style":"Wedding","energy":2,"year":2022,"hook":[25,85]},{"id":"YZKIHEnmGqQ","title":"O Priya Priya","artist":"S. P. Balasubrahmanyam, K. S. Chithra","lang":"Telugu","styles":["Retro","Romantic","Chill","Wedding"],"style":"Retro","energy":2,"year":1989,"hook":[35,95]},{"id":"17WGz6mWjdQ","title":"Premisthunna","artist":"P V N S Rohit, Vijai Bulganin","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2023,"hook":[60,120]},{"id":"BpINyS4k7Uw","title":"Priyathama Priyathama","artist":"Chinmayi Sripada, Gopi Sundar","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2019,"hook":[35,95]},{"id":"5IEbR79kBPY","title":"Srivalli","artist":"Sid Sriram, Devi Sri Prasad","lang":"Telugu","styles":["Romantic","Chill"],"style":"Romantic","energy":2,"year":2021,"hook":[50,80]}];
 const LANGS = ["Hindi","Bengali","Punjabi","Tamil","Telugu"];
-const SOON_LANGS = ["Kannada","Malayalam"];
 const VIBES = [
  {key:"full-party",label:"Full Party",desc:"Peak-hour hooks only. Energy 4–5, no mercy.",target:5},
  {key:"house",label:"House Party",desc:"Danceable but breathable. Energy 3–5.",target:4},
@@ -483,12 +449,6 @@ const SIZES = [
  {key:"intimate",label:"Intimate",desc:"Under 10 people — a tight 6-song set.",count:6},
  {key:"house",label:"House Party",desc:"10–30 people — 10 songs, room to breathe.",count:10},
  {key:"big",label:"Big Night",desc:"30+ people — the full 15-track arsenal.",count:15},
-];
-const SHAADI_FNS = [
- {key:"haldi",label:"Haldi",desc:"Sunny, playful, folk energy.",vibe:"house"},
- {key:"sangeet",label:"Sangeet",desc:"Family performances, maximum drama.",vibe:"full-party"},
- {key:"baraat",label:"Baraat",desc:"Street-party dhol energy, non-stop.",vibe:"full-party"},
- {key:"reception",label:"Reception",desc:"Elegant first, party later.",vibe:"wedding"},
 ];
 
 /* ================= STATE ================= */
@@ -503,7 +463,7 @@ const tunedHooks = store.get("hooks",{});
 CATALOG.forEach(t=>{ if(tunedHooks[t.id]) t.hook = tunedHooks[t.id]; });
 const byId = id => CATALOG.find(t=>t.id===id);
 
-let prefs = { langs:new Set(["Hindi","Punjabi"]), styles:{}, artists:new Set(), vibe:"full-party", size:"house", preset:null };
+let prefs = { langs:new Set(["Hindi","Punjabi"]), styles:{}, artists:new Set(), vibe:"full-party", size:"house" };
 let setList = [];          // array of track ids, in play order
 let stats = {};            // id -> "played" | "skipped" | "full"
 let toastTimer = null;
@@ -526,17 +486,11 @@ $("logoBtn").onclick=()=>showView("home");
 
 /* rotating hero word */
 (function(){
-  const words=[...LANGS,"Shaadi","Christmas"]; let i=0;
+  const words=[...LANGS]; let i=0;
   setInterval(()=>{ i=(i+1)%words.length; $("rotWord").textContent=words[i]; },1800);
   $("statTracks").textContent = CATALOG.length;
-  const items = CATALOG.map(t=>`<b>${esc(t.title)}</b> · ${esc(t.lang)}`).join(" &nbsp;✦&nbsp; ");
+  const items = [...CATALOG].sort(()=>Math.random()-.5).slice(0,40).map(t=>`<b>${esc(t.title)}</b> · ${esc(t.lang)}`).join(" &nbsp;✦&nbsp; ");
   $("marqueeInner").innerHTML = items+" &nbsp;✦&nbsp; "+items+" &nbsp;✦&nbsp; ";
-  /* snowflakes for the Christmas skin */
-  const snow=$("snow");
-  for(let i=0;i<70;i++){ const f=document.createElement("span"); f.className="flake"; f.textContent="❄";
-    f.style.left=Math.random()*100+"vw"; f.style.fontSize=(8+Math.random()*14)+"px";
-    f.style.animationDuration=(6+Math.random()*8)+"s"; f.style.animationDelay=(-Math.random()*10)+"s";
-    snow.appendChild(f); }
 })();
 
 /* ================= WIZARD ================= */
@@ -562,11 +516,6 @@ function renderLangs(){
     b.onclick=()=>{ prefs.langs.has(lang)?prefs.langs.delete(lang):prefs.langs.add(lang); renderLangs(); };
     wrap.appendChild(b);
   });
-  SOON_LANGS.forEach(lang=>{
-    const b=document.createElement("button"); b.className="opt soon"; b.disabled=true;
-    b.innerHTML=`<h3>${lang}</h3><p>Hooks being tuned by the community.</p><span class="soon-tag">Coming soon</span>`;
-    wrap.appendChild(b);
-  });
 }
 $("toStep2").onclick=()=>{
   if(!prefs.langs.size){ toast("Pick at least one language for the room."); return; }
@@ -576,12 +525,16 @@ $("toStep2").onclick=()=>{
 function renderStyles(){
   const wrap=$("styleOpts"); wrap.innerHTML="";
   [...prefs.langs].forEach(lang=>{
-    const styles=[...new Set(CATALOG.filter(t=>t.lang===lang).map(t=>t.style))];
-    const h=document.createElement("p"); h.className="langhead"; h.textContent=lang; wrap.appendChild(h);
+    const counts={};
+    CATALOG.filter(t=>t.lang===lang).forEach(t=>t.styles.forEach(s=>counts[s]=(counts[s]||0)+1));
+    const styles=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]);
+    const h=document.createElement("p"); h.className="langhead";
+    h.textContent=lang+" · "+CATALOG.filter(t=>t.lang===lang).length+" songs"; wrap.appendChild(h);
     const chips=document.createElement("div"); chips.className="chips";
     styles.forEach(st=>{
       const sel=(prefs.styles[lang]||new Set()).has(st);
-      const c=document.createElement("button"); c.className="chip"+(sel?" sel":""); c.textContent=st;
+      const c=document.createElement("button"); c.className="chip"+(sel?" sel":"");
+      c.textContent=st+" · "+counts[st];
       c.onclick=()=>{
         prefs.styles[lang]=prefs.styles[lang]||new Set();
         prefs.styles[lang].has(st)?prefs.styles[lang].delete(st):prefs.styles[lang].add(st);
@@ -597,13 +550,13 @@ $("toStep3").onclick=()=>gotoStep(3);
 let artistShowAll=false;
 function artistPool(){
   const names=new Set();
-  CATALOG.filter(t=>prefs.langs.has(t.lang)).forEach(t=>t.artist.split("·").forEach(a=>names.add(a.trim())));
+  CATALOG.filter(t=>prefs.langs.has(t.lang)).forEach(t=>t.artist.split(/[·,]/).forEach(a=>names.add(a.trim())));
   return [...names].sort();
 }
 function renderArtists(){
   const q=$("artistSearch").value.trim().toLowerCase();
   let pool=artistPool().filter(a=>!q||a.toLowerCase().includes(q));
-  if(!artistShowAll && !q) pool=pool.slice(0,10);
+  if(!artistShowAll && !q) pool=pool.slice(0,24);
   const wrap=$("artistChips"); wrap.innerHTML="";
   if(!pool.length){ wrap.innerHTML='<p class="mut small">No artists match that search.</p>'; return; }
   pool.forEach(a=>{
@@ -640,10 +593,11 @@ function renderSizes(){
 function scoreTrack(t){
   const vibe=VIBES.find(v=>v.key===prefs.vibe)||VIBES[0];
   let s = 10 - Math.abs(t.energy - vibe.target)*2.2;          // energy fit
-  if(prefs.vibe==="romantic" && t.style==="Romantic") s+=6;
+  if(prefs.vibe==="romantic" && t.styles.includes("Romantic")) s+=6;
+  if(prefs.vibe==="wedding" && t.styles.includes("Wedding")) s+=4;
   if(prefs.vibe==="wedding" && t.energy>=4) s+=2;
   const st=prefs.styles[t.lang];
-  if(st && st.size) s += st.has(t.style) ? 5 : -8;             // style picks
+  if(st && st.size) s += t.styles.some(x=>st.has(x)) ? 5 : -8;             // style picks
   if([...prefs.artists].some(a=>t.artist.includes(a))) s+=7;  // favourite artists
   s += Math.random()*3;                                        // shuffle spice
   return s;
@@ -679,7 +633,7 @@ function renderSetList(){
       <span class="grip" title="Drag to reorder">⠿</span>
       <img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="">
       <div class="meta">
-        <span class="badge">${t.lang}</span><span class="badge">${t.style}</span><span class="badge">${t.year}</span>
+        <span class="badge">${t.lang}</span>${t.styles.slice(0,2).map(s=>`<span class="badge">${s}</span>`).join("")}<span class="badge">${t.year}</span>
         <h3>${idx+1}. ${esc(t.title)}</h3><p>${esc(t.artist)}</p>
       </div>
       <span class="hook">hook <b>${fmt(t.hook[0])}–${fmt(t.hook[1])}</b></span>
@@ -732,38 +686,72 @@ $("requestForm").addEventListener("submit",e=>{
   $("requestInput").value="";
 });
 
-/* ================= HOME ACTIONS / PRESETS ================= */
+/* ================= HOME ACTIONS ================= */
 function startWizard(){ renderLangs(); renderVibes(); renderSizes(); showView("wizard"); gotoStep(1); }
-$("startPartyBtn").onclick=()=>{ document.body.dataset.theme="default"; prefs.preset=null; startWizard(); };
+$("startPartyBtn").onclick=()=>startWizard();
 $("surpriseBtn").onclick=()=>{
-  document.body.dataset.theme="default"; prefs.preset=null;
   prefs.langs=new Set(LANGS); prefs.styles={}; prefs.artists.clear();
   prefs.vibe=VIBES[Math.floor(Math.random()*VIBES.length)].key; prefs.size="house";
   buildSetAndShow(); toast("Surprise set built. No take-backs.");
 };
-$("presetXmas").onclick=()=>{
-  document.body.dataset.theme="christmas"; prefs.preset="christmas";
-  prefs.langs=new Set(["Hindi","Punjabi"]); prefs.styles={}; prefs.vibe="full-party";
-  $("setKicker").textContent="Christmas party preset"; $("setTitle").textContent="🎄 Christmas set list";
-  startWizard(); toast("Christmas skin on. Snow included.");
-};
-$("presetShaadi").onclick=()=>{ $("shaadiModal").classList.add("on"); };
-$("shaadiCancel").onclick=()=>$("shaadiModal").classList.remove("on");
-(function(){
-  const wrap=$("shaadiOpts");
-  SHAADI_FNS.forEach(fn=>{
-    const b=document.createElement("button"); b.className="opt";
-    b.innerHTML=`<h3>${fn.label}</h3><p>${fn.desc}</p>`;
-    b.onclick=()=>{
-      $("shaadiModal").classList.remove("on");
-      document.body.dataset.theme="shaadi"; prefs.preset="shaadi-"+fn.key;
-      prefs.langs=new Set(["Hindi","Punjabi"]); prefs.styles={}; prefs.vibe=fn.vibe;
-      $("setKicker").textContent="Shaadi mode · "+fn.label; $("setTitle").textContent="💃 "+fn.label+" set list";
-      startWizard(); toast(fn.label+" mode. Pink lights on.");
+
+/* ================= AMBIENT GLOW =================
+   The room light reflects the video: dominant colours are sampled from the
+   track's YouTube thumbnail, painted as a blurred backdrop + pulsing radial
+   glows behind the decks, and crossfaded on every track change. */
+const ambCache={}; let ambFlip=false, ambCurrentId=null;
+const AMB_FALLBACK={1:["#2b6cb0","#6b46c1"],2:["#3182ce","#d53f8c"],3:["#38a169","#dd6b20"],4:["#dd6b20","#e53e3e"],5:["#e53e3e","#d69e2e"]};
+function ambPalette(id,energy){
+  if(ambCache[id]) return Promise.resolve(ambCache[id]);
+  return new Promise(resolve=>{
+    const img=new Image(); img.crossOrigin="anonymous";
+    img.onload=()=>{
+      try{
+        const c=document.createElement("canvas"); c.width=36; c.height=20;
+        const ctx=c.getContext("2d",{willReadFrequently:true});
+        ctx.drawImage(img,0,0,36,20);
+        const d=ctx.getImageData(0,0,36,20).data;
+        const buckets={};
+        for(let i=0;i<d.length;i+=4){
+          const r=d[i],g=d[i+1],b=d[i+2];
+          const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+          if(mx<28||mx-mn<24) continue;               // skip near-black / grey
+          const key=(r>>5)+"-"+(g>>5)+"-"+(b>>5);
+          const bk=buckets[key]=buckets[key]||{n:0,r:0,g:0,b:0};
+          bk.n++; bk.r+=r; bk.g+=g; bk.b+=b;
+        }
+        const top=Object.values(buckets).sort((a,b)=>b.n-a.n).slice(0,6)
+          .map(bk=>[bk.r/bk.n,bk.g/bk.n,bk.b/bk.n]);
+        if(top.length<2) throw new Error("flat");
+        const vivid=([r,g,b])=>{ const mx=Math.max(r,g,b)||1,k=235/mx;
+          return `rgb(${Math.min(255,r*k)|0},${Math.min(255,g*k)|0},${Math.min(255,b*k)|0})`; };
+        const far=top.find(c=>Math.abs(c[0]-top[0][0])+Math.abs(c[1]-top[0][1])+Math.abs(c[2]-top[0][2])>140)||top[1];
+        ambCache[id]=[vivid(top[0]),vivid(far)];
+      }catch(e){ ambCache[id]=AMB_FALLBACK[energy]||AMB_FALLBACK[3]; }
+      resolve(ambCache[id]);
     };
-    wrap.appendChild(b);
+    img.onerror=()=>{ ambCache[id]=AMB_FALLBACK[energy]||AMB_FALLBACK[3]; resolve(ambCache[id]); };
+    img.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
   });
-})();
+}
+function applyAmbient(t){
+  if(!t||ambCurrentId===t.id) return;
+  ambCurrentId=t.id;
+  const player=$("view-player");
+  const thumb="https://i.ytimg.com/vi/"+t.id+"/hqdefault.jpg";
+  $("nowThumb").src=thumb;
+  ambFlip=!ambFlip;
+  const showEl=$(ambFlip?"ambImgA":"ambImgB"), hideEl=$(ambFlip?"ambImgB":"ambImgA");
+  showEl.src=thumb; showEl.classList.add("on"); hideEl.classList.remove("on");
+  player.style.setProperty("--amb-speed",(2.4-t.energy*0.32)+"s");
+  player.style.setProperty("--amb-op",(0.34+t.energy*0.07).toFixed(2));
+  ambPalette(t.id,t.energy).then(([c1,c2])=>{
+    if(ambCurrentId!==t.id) return;
+    player.style.setProperty("--amb1",c1);
+    player.style.setProperty("--amb2",c2);
+  });
+  const n=nextTrack(); if(n) ambPalette(n.id,n.energy);   // pre-warm next colours
+}
 
 /* ================= TWO-DECK PLAYER ================= */
 let ytReady=false, decks=[null,null], deckReady=[false,false];
@@ -819,7 +807,7 @@ function showDeck(d){
 }
 function updatePlayerUI(){
   const t=curTrack(); if(!t) return;
-  $("pLang").textContent=t.lang; $("pStyle").textContent=t.style;
+  $("pLang").textContent=t.lang; $("pStyle").textContent=t.styles.slice(0,2).join(" · ");
   $("pPos").textContent=(playIdx+1)+" / "+setList.length;
   $("pTitle").textContent=t.title; $("pArtist").textContent=t.artist+" · "+t.year;
   const n=nextTrack();
@@ -828,6 +816,8 @@ function updatePlayerUI(){
   $("fullBtn").textContent=fullMode?"Back to hook mode":"Play full song";
   $("pauseBtn").textContent=paused?"▶ Resume":"⏸ Pause";
   $("pauseOverlay").classList.toggle("on",paused);
+  $("view-player").classList.toggle("paused-amb",paused);
+  applyAmbient(t);
   buildWave(t);
 }
 function buildWave(t){
@@ -933,7 +923,7 @@ $("endBtn").onclick=()=>{
   endParty();
 };
 function endParty(){
-  partyOn=false; clearInterval(tickTimer);
+  partyOn=false; clearInterval(tickTimer); ambCurrentId=null;
   decks.forEach(d=>{ try{d&&d.pauseVideo();}catch(e){} });
   $("view-player").classList.remove("on");
   document.body.style.overflow="";
@@ -990,7 +980,7 @@ $("saveSetForm").addEventListener("submit",e=>{
   e.preventDefault();
   const name=$("saveSetName").value.trim(); if(!name) return;
   const sets=store.get("sets",[]);
-  sets.unshift({name,ids:[...setList],savedAt:new Date().toISOString(),preset:prefs.preset});
+  sets.unshift({name,ids:[...setList],savedAt:new Date().toISOString()});
   store.set("sets",sets);
   $("saveSetName").value="";
   toast(`"${name}" saved to My Sets on this device.`);
@@ -1012,7 +1002,7 @@ function renderMySets(){
     const date=new Date(s.savedAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
     row.innerHTML=`<div style="flex:1;min-width:200px">
         <h3>${esc(s.name)}</h3>
-        <p class="mut small" style="margin:4px 0 0">${s.ids.length} songs · saved ${date}${s.preset?" · "+esc(s.preset):""}</p>
+        <p class="mut small" style="margin:4px 0 0">${s.ids.length} songs · saved ${date}</p>
         <p class="mut small" style="margin:2px 0 0">${s.ids.map(id=>byId(id)?esc(byId(id).title):"").filter(Boolean).join(" → ")}</p>
       </div>
       <button class="btn small" data-act="play">▶ Play again</button>
@@ -1045,7 +1035,7 @@ function renderLists(){
       <button class="btn small">▶ Play these songs</button></div>
       <div class="grid"></div>`;
     sec.querySelector("button").onclick=()=>{
-      setList=tracks.map(t=>t.id); stats={};
+      setList=[...tracks].sort((a,b)=>b.energy-a.energy||Math.random()-.5).slice(0,15).map(t=>t.id); stats={};
       $("setKicker").textContent="Song list"; $("setTitle").textContent=lang+" set list";
       renderSetList(); startParty();
     };
@@ -1053,18 +1043,12 @@ function renderLists(){
     tracks.forEach(t=>{
       const c=document.createElement("div"); c.className="tcard";
       c.innerHTML=`<img loading="lazy" src="https://i.ytimg.com/vi/${t.id}/hqdefault.jpg" alt="">
-        <div><span class="badge">${t.style}</span><span class="badge">${t.year}</span>
+        <div>${t.styles.slice(0,2).map(s=>`<span class="badge">${s}</span>`).join("")}<span class="badge">${t.year}</span>
         <h3>${esc(t.title)}</h3><p>${esc(t.artist)}</p>
         <p style="margin-top:8px" class="hook">hook <b>${fmt(t.hook[0])}–${fmt(t.hook[1])}</b></p>
         <div style="margin-top:8px">${energyBars(t.energy)}</div></div>`;
       grid.appendChild(c);
     });
-    wrap.appendChild(sec);
-  });
-  SOON_LANGS.forEach(lang=>{
-    const sec=document.createElement("div"); sec.className="langsec";
-    sec.innerHTML=`<p class="kicker">Coming soon</p><h2 style="margin:4px 0">${lang}</h2>
-      <div class="empty" style="margin-top:14px">${lang} hooks are being tuned — check Help Tune to speed it up.</div>`;
     wrap.appendChild(sec);
   });
 }
@@ -1091,7 +1075,7 @@ function pickTuneTrack(){
 }
 function loadTuneTrack(){
   const t=tuneTrack;
-  $("tuneLang").textContent=t.lang; $("tuneStyle").textContent=t.style;
+  $("tuneLang").textContent=t.lang; $("tuneStyle").textContent=t.styles.slice(0,2).join(" · ");
   $("tuneTitle").textContent=t.title; $("tuneArtist").textContent=t.artist+" · "+t.year;
   $("tuneYesBtn").disabled=true; $("tuneNoBtn").disabled=true;
   $("tuneSaveRow").style.display="none"; $("tuneCountdown").style.display="none";
