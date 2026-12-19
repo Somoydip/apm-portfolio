@@ -1,52 +1,52 @@
 {
-  "Search": {
+  "Google Search": {
     "impressions": 4941174,
     "clicks": 190868,
     "conversions": 12065,
     "ctr_pct": 3.86,
     "conv_rate_pct": 6.32,
-    "spend": 5142575,
-    "revenue": 26599924,
+    "spend_inr": 5142575,
+    "revenue_inr": 26599924,
     "roas": 5.17
   },
-  "Social": {
+  "Meta (Instagram/Facebook)": {
     "impressions": 5289520,
     "clicks": 164225,
     "conversions": 10434,
     "ctr_pct": 3.1,
     "conv_rate_pct": 6.35,
-    "spend": 4215652,
-    "revenue": 20534390,
+    "spend_inr": 4215652,
+    "revenue_inr": 20534390,
     "roas": 4.87
   },
-  "Email": {
+  "WhatsApp/Email CRM": {
     "impressions": 5398447,
     "clicks": 162907,
     "conversions": 11143,
     "ctr_pct": 3.02,
     "conv_rate_pct": 6.84,
-    "spend": 4400678,
-    "revenue": 21235854,
+    "spend_inr": 4400678,
+    "revenue_inr": 21235854,
     "roas": 4.83
   },
-  "Display": {
+  "YouTube/Display": {
     "impressions": 5408985,
     "clicks": 129197,
     "conversions": 9059,
     "ctr_pct": 2.39,
     "conv_rate_pct": 7.01,
-    "spend": 3546488,
-    "revenue": 18502752,
+    "spend_inr": 3546488,
+    "revenue_inr": 18502752,
     "roas": 5.22
   },
-  "Affiliate": {
+  "Influencer/Affiliate": {
     "impressions": 5138675,
     "clicks": 161997,
     "conversions": 10165,
     "ctr_pct": 3.15,
     "conv_rate_pct": 6.27,
-    "spend": 4503681,
-    "revenue": 21305400,
+    "spend_inr": 4503681,
+    "revenue_inr": 21305400,
     "roas": 4.73
   }
 }
