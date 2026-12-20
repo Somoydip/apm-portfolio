@@ -7,17 +7,31 @@ A party-DJ website in the spirit of [naux.party](https://www.naux.party/): tell 
 ## How it works
 
 1. **Hero** , rotating language word (Hindi → Punjabi → Haryanvi → Bengali → Tamil → Telugu) with a START A PARTY call to action, plus a "Surprise me" shortcut.
-2. **3-step party wizard** , then the set builds itself (25 songs, mixed energy arc building to a peak)
+2. **3-step party wizard** , then the set builds itself (50 songs, sequenced like a DJ set, see below)
    - Languages, with live song counts , Hindi, Punjabi, Haryanvi, Bengali, Tamil, Telugu
    - Per-language genre chips with live counts (Dance, Party, Romantic, Chill, Rap, Wedding, Retro, Driving , gangster/car songs from Aujla, Shubh, AP Dhillon and co. , plus each language's own flavour: Item, Folk, Devotional, Bhangra, Sad, Gaana, Mass)
    - Favourite artists with search, show-all and skip , picks weight the set
-3. **Generated set list** , energy-arc ordering, drag-to-reorder (plus ↑/↓ on mobile), remove, per-song energy bars and hook timestamps, and a request-a-song form (catalog matches join the set instantly; others are saved as requests).
+3. **Generated set list** , DJ-wave sequencing (below), drag-to-reorder (plus ↑/↓ on mobile), remove, per-song energy bars and hook timestamps, and a request-a-song form (catalog matches join the set instantly; others are saved as requests).
 4. **Full-screen two-deck player** , the playing video is visible large, cover-filling its panel edge-to-edge (16:9 cover-crop, no empty sides, responsive on mobile), with title/artist overlaid on a gradient shade; the cued next track's artwork cover-fills the side panel. Two YouTube players alternate as Deck A / Deck B. Each song starts at its hook; at hook-end the next deck crossfades in (volume fade + visual swap) while the following song is cued on the idle deck. SKIP, PLAY FULL SONG, pause overlay + spacebar, a waveform scrubber with the hook segment highlighted, a CHANGE modal (current song carries over, the rest is re-picked with new languages/genres/artists), and a two-tap END PARTY confirm.
 5. **Ambient glow** , while a song plays, the room light reflects the video: dominant colours are sampled from the track's YouTube thumbnail (canvas, with an energy-based palette fallback), painted as a blurred saturated backdrop plus pulsing radial glows behind the decks. Colours crossfade on every track change, pulse faster/brighter with higher-energy tracks, and dim when paused. The current track's artwork sits in the player bar with a matching glow.
 6. **End-of-set recap** , hooks played / skipped / played-in-full stats, per-song outcomes, and a save-set flow.
 7. **MY SETS** , saved parties with rename, play again and delete.
 8. **HELP TUNE** , crowdsourced hook tuning: listen to the proposed hook (countdown unlocks the vote), vote YES, or NOT QUITE and drag the hook window to the real drop. Tuned hooks are used in your future sets.
-9. **SONG LISTS** , the full catalog by language with genres, hooks and energy, each with a PLAY THESE SONGS button (top-energy 25 become the set).
+9. **SONG LISTS** , the full catalog by language with genres, hooks and energy, each with a PLAY THESE SONGS button (top-energy 50 become the set, sequenced the same way).
+
+## How the shuffle works
+
+Selection and sequencing are separate steps. Selection scores every song in the chosen languages: energy near the party sweet spot, a bonus for picked styles, a bigger bonus for favourite artists, a penalty for styles the room did not pick, plus a little randomness. The top 50 win, with a soft cap of about 6 songs per artist so one favourite cannot flood the set.
+
+Sequencing then arranges those 50 like a DJ, not like a random list. True random clumps: the same artist back to back, three slow songs in a row. Spotify replaced pure random shuffle with artist spreading for exactly this reason, and NEON DECK does the same, with jitter so it never feels mechanical. On top of that:
+
+- **Artist spacing:** the same lead artist is kept at least 3 songs apart where possible, and shared featured artists are spread too.
+- **Language balance:** when the room picks more than one language, songs interleave near each language's share instead of clumping.
+- **Energy waves:** warm-up, build, a breather, build higher, the biggest anthem saved for the peak around song 38 of 50, then a strong close. Breathers get longer singalong hooks; the peak wants a short, sharp drop, the way Reels hooks land in the first seconds.
+- **Style transitions:** compatible styles flow into each other; hard clashes like Devotional or Sad straight into Item or Driving are blocked, and big energy jumps are penalised.
+- **Controlled randomness:** a small random nudge at every slot, so the same picks never produce the exact same order twice.
+
+Re-pick, Surprise me, Change vibe and Song Lists play all use the same sequencer.
 
 ## Catalog (1000 tracks)
 
